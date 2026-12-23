@@ -1,0 +1,28 @@
+{
+  "name": "slppcs-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SLPPCS REST API (Express + TypeScript + MySQL). Dependencies are installed once in the root package.json.",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=12.22.0 <13",
+    "npm": ">=6.14.0 <7"
+  },
+  "scripts": {
+    "preinstall": "node -e \"console.error('Do not install in backend/. All dependencies live in the root package.json: run npm install in the project root.');process.exit(1)\"",
+    "dev": "node ../node_modules/ts-node-dev/lib/bin.js --respawn --transpile-only src/server.ts",
+    "build": "node ../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "node ../node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "db:migrate": "node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/migrate.ts",
+    "db:seed": "node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/seed.ts",
+    "db:seed:bulk": "node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/seed-bulk.ts",
+    "db:reset": "node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/migrate.ts --reset && node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/seed.ts",
+    "db:reset:bulk": "node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/migrate.ts --reset && node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/seed.ts && node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/seed-bulk.ts",
+    "db:backup": "node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/backup.ts",
+    "db:purge": "node ../node_modules/ts-node/dist/bin.js --transpile-only src/database/purge.ts",
+    "test": "node ../node_modules/jest/bin/jest.js --runInBand",
+    "test:unit": "node ../node_modules/jest/bin/jest.js --runInBand tests/unit",
+    "test:integration": "node ../node_modules/jest/bin/jest.js --runInBand tests/integration"
+  }
+}

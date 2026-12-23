@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.next/
+out/
+.env
+.env.local
+*.log
+coverage/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+scripts/.*.log
+
+# Generated / runtime data
+database/backups/*.sql
+storage/**/*
+!storage/**/
+!storage/**/.gitkeep
+ai-engine/models/artifacts/*.joblib

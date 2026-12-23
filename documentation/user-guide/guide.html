@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SLPPCS User Guide</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  :root { --navy: #1c2f4f; --blue: #2b4fd1; --ink: #1d2433; --muted: #5b6577; --line: #d9dee8; --soft: #f3f5fa; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.52; margin: 0; background: #fff; }
+  p { margin: 0 0 8pt; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+  h1.chapter { font-size: 22pt; margin: 0 0 4pt; padding-top: 4pt; break-before: page; }
+  .chapter-no { display: block; font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 4pt; }
+  .lead { font-size: 11pt; color: var(--muted); margin-bottom: 14pt; border-bottom: 2px solid var(--blue); padding-bottom: 10pt; }
+  h2 { font-size: 14pt; margin: 18pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  ol, ul { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  .ui { font-weight: 600; color: var(--navy); }
+  code, .acct { font-family: Consolas, "Courier New", monospace; font-size: 9.2pt; background: var(--soft); padding: 0 3pt; border-radius: 2pt; }
+  figure { margin: 10pt 0 14pt; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 4pt; display: block; }
+  figure.half img { width: 78%; margin: 0 auto; }
+  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 4pt; }
+  figcaption b { color: var(--navy); }
+  .box { border-left: 4px solid var(--blue); background: #eef2fd; padding: 7pt 10pt; margin: 8pt 0 12pt; break-inside: avoid; font-size: 9.6pt; }
+  .box.warn { border-color: #c27c0e; background: #fdf5e7; }
+  .box.tip { border-color: #1b8a5a; background: #eaf7f0; }
+  .box b.t { display: block; margin-bottom: 2pt; color: var(--navy); font-size: 8.8pt; letter-spacing: .06em; text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 14pt; font-size: 9.2pt; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 5pt 7pt; font-weight: 600; }
+  td { border-bottom: 1px solid var(--line); padding: 5pt 7pt; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f8f9fc; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 24pt; margin-bottom: 5pt; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 16pt; height: 16pt; border-radius: 50%; background: var(--blue); color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 16pt; }
+  .toc h1 { font-size: 22pt; margin: 0 0 14pt; }
+  .toc ol { list-style: none; padding: 0; margin: 0; }
+  .toc li { display: flex; align-items: baseline; margin: 0; padding: 2.5pt 0; }
+  .toc li.l1 { font-weight: 600; color: var(--navy); margin-top: 7pt; font-size: 10.6pt; }
+  .toc li.l2 { padding-left: 16pt; font-size: 9.6pt; color: var(--ink); }
+  .toc .dots { flex: 1; border-bottom: 1px dotted #9aa3b5; margin: 0 6pt; transform: translateY(-3pt); }
+  .toc .pg { min-width: 18pt; text-align: right; }
+  .mk { font-size: 1px; color: #fff; }
+  h2 .secno { color: var(--blue); margin-right: 4pt; }
+  .toc li.l2 .secno { color: var(--muted); }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt 16pt; }
+  .card { border: 1px solid var(--line); border-radius: 4pt; padding: 8pt 10pt; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .muted { color: var(--muted); }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="toc" id="toc">
+  <h1>Contents</h1>
+  <ol id="toc-list"></ol>
+</section>
+
+<!-- ============================================================ 1 -->
+<h1 class="chapter" id="c1"><span class="chapter-no">Chapter 1</span>About SLPPCS</h1>
+<p class="lead">What the system does, who uses it and how this guide is laid out.</p>
+
+<p>The Student Learning Progress and Parent Communication System (SLPPCS) is a web application that keeps a school's day-to-day learning records in one place and shares the right parts of them with families. Teachers record attendance, set and grade homework, enter examination marks and write notes on each student's development. Parents see the same information about their own children as soon as it is recorded, and they can message teachers, explain absences and request meetings. School leaders get the overview: attendance trends, results by subject, reports and an advisory AI layer that points out students who may need extra support.</p>
+
+<h2 id="s1-1">Who uses SLPPCS</h2>
+<p>Every account has one or more roles. The role decides which menu items you see and what you are allowed to change, so two people looking at the same student can see different amounts of detail. The table lists the roles and what each one is for.</p>
+<table>
+  <thead><tr><th style="width:24%">Role</th><th>Typical tasks</th></tr></thead>
+  <tbody>
+    <tr><td><b>Parent / Guardian</b></td><td>Follow each child's attendance, homework, results and teacher feedback. Explain absences, message teachers, request meetings.</td></tr>
+    <tr><td><b>Student</b></td><td>See and submit homework, check results, attendance and the timetable, build a learning portfolio.</td></tr>
+    <tr><td><b>Teacher</b></td><td>Take attendance, set and grade homework, enter exam marks, record behaviour and observations, talk to parents, review AI suggestions for their students.</td></tr>
+    <tr><td><b>Counselor</b></td><td>View every student, write confidential counseling notes, read restricted discipline records, review AI suggestions.</td></tr>
+    <tr><td><b>Examination Officer</b></td><td>Create examinations and timetables for them, enter marks, approve and publish results.</td></tr>
+    <tr><td><b>Academic Director</b></td><td>Manage the academic structure (years, classes, subjects, grading, curricula) and examinations, read school reports.</td></tr>
+    <tr><td><b>Principal</b></td><td>Approve and publish results, review AI suggestions, moderate reported messages, read every report.</td></tr>
+    <tr><td><b>School Administrator</b></td><td>Run the school's set-up: students, teachers, parents, staff accounts, classes, settings, timetable and the audit log.</td></tr>
+    <tr><td><b>Super Administrator</b></td><td>Platform owner. Creates schools with their first administrator and can open any school.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s1-2">How to use this guide</h2>
+<p>Chapter 2 covers what everyone needs: signing in, the screen layout, passwords and two-step sign-in. After that each chapter is written for one group of users, so a parent can read Chapter 3 and stop there. Chapter 8 describes the reports, Chapter 10 explains who can see which records, and Chapter 11 answers common questions. Appendix A lists the test accounts and the test data that come with the demonstration installation.</p>
+<p>Names of buttons, tabs and fields appear in <span class="ui">bold blue</span>, exactly as they are written on screen. The screenshots come from the demonstration school, Greenfield Academy, so the names and figures in them are sample data.</p>
+
+<!-- ============================================================ 2 -->
+<h1 class="chapter" id="c2"><span class="chapter-no">Chapter 2</span>Getting started</h1>
+<p class="lead">Signing in, finding your way around the screen and keeping your account safe.</p>
+
+<h2 id="s2-1">What you need</h2>
+<p>SLPPCS runs in a web browser, so there is nothing to install. Use a current version of Chrome, Edge, Firefox or Safari on a computer, tablet or phone. The layout adapts to small screens: on a phone the side menu folds away behind the menu button in the top bar, and wide tables hide their less important columns. Your school gives you the web address and your first password.</p>
+
+<h2 id="s2-2">Signing in</h2>
+<figure class="half"><img src="img/login.jpg"><figcaption><b>Figure 2.1</b> The sign-in page.</figcaption></figure>
+<ol class="steps">
+  <li>Open the address your school gave you. The sign-in page appears.</li>
+  <li>Type your email address in <span class="ui">Email</span> and your password in <span class="ui">Password</span>, then press the sign-in button.</li>
+  <li>If two-step sign-in is turned on for your account, an <span class="ui">Authentication code</span> field appears. Type the six-digit code from your authenticator app.</li>
+  <li>You land on your dashboard. Its content depends on your role, as later chapters show.</li>
+</ol>
+<div class="box warn"><b class="t">Account lockout</b>After five wrong passwords in a row the account is locked for 15 minutes. Wait and try again, or ask the school office to unlock it. The lock protects you if someone else is guessing your password.</div>
+
+<h2 id="s2-3">First sign-in with a temporary password</h2>
+<p>When the school creates your account it gives you a temporary password. The first time you use it, SLPPCS opens a <span class="ui">Change password</span> page and will not let you continue until you choose your own. A password must be at least 10 characters long and contain both letters and digits. Choose something you do not use on other websites.</p>
+
+<h2 id="s2-4">Forgotten password</h2>
+<p>Select the forgotten password link on the sign-in page and enter your email address. If the address belongs to an account, the school's mail server sends a reset link; open it and set a new password under <span class="ui">New password</span> and <span class="ui">Confirm new password</span>. The link works once and expires after a short time. If no email arrives, check your spam folder, then contact the school office, which can issue a new temporary password.</p>
+
+<h2 id="s2-5">The screen layout</h2>
+<figure><img src="img/teacher-dashboard.jpg"><figcaption><b>Figure 2.2</b> The main layout, shown for a teacher. The side menu is on the left, the top bar holds the school name, theme switch, notification bell and your initials.</figcaption></figure>
+<p>The <b>side menu</b> lists only the pages your role can open, with your role name above it. The <b>top bar</b> shows the school you are working in. On the right are a moon icon that switches between light and dark colours, the notification bell with a red badge for unread items, and a round button with your initials that opens your profile and the sign-out option.</p>
+<p>Most lists share the same controls: a search box, one or more filters, column headings you can click to sort, and pages of results at the bottom. Coloured chips show status at a glance, for example <span class="ui">Present</span> in green, <span class="ui">Overdue</span> in red and <span class="ui">Pending approval</span> in amber.</p>
+
+<h2 id="s2-6">Your profile and two-step sign-in</h2>
+<figure><img src="img/profile.jpg"><figcaption><b>Figure 2.3</b> The Profile page, with account details, password change and two-factor authentication.</figcaption></figure>
+<p>Open <span class="ui">Profile</span> from the side menu to check your account details and change your password. The same page controls <span class="ui">Two-factor authentication</span>, which adds a second check at sign-in. Turning it on is recommended for staff, because staff accounts can see many students.</p>
+<ol class="steps">
+  <li>Install an authenticator app on your phone (Microsoft Authenticator, Google Authenticator or any app that supports time-based codes).</li>
+  <li>On the Profile page start the set-up. SLPPCS shows a <span class="ui">Secret key</span> and an <span class="ui">otpauth URL</span>. Add the key to the app.</li>
+  <li>Type the current <span class="ui">6-digit code</span> from the app to confirm. From now on you need the code each time you sign in.</li>
+</ol>
+<p>To turn it off later, confirm with your password on the same page. Keep the phone you used: if you lose it you cannot sign in, and the school office has to ask the system's technical support to reset two-step sign-in for you.</p>
+
+<h2 id="s2-7">Signing out and timeouts</h2>
+<p>Sign out from the initials menu when you finish, especially on a shared computer. SLPPCS also signs you out by itself after 60 minutes without activity. Any unsaved form is lost at that point, so save attendance and marks as you go.</p>
+
+<!-- ============================================================ 3 -->
+<h1 class="chapter" id="c3"><span class="chapter-no">Chapter 3</span>Parents and guardians</h1>
+<p class="lead">Following your child's progress, explaining absences and keeping in touch with teachers.</p>
+
+<h2 id="s3-1">Your dashboard</h2>
+<figure><img src="img/parent-dashboard.jpg"><figcaption><b>Figure 3.1</b> The parent dashboard. The <span class="ui">Child</span> selector at the top right switches between children.</figcaption></figure>
+<p>The dashboard brings everything about one child onto a single page. Along the top are the overall average, homework still to do, unread messages and achievements. Below them come the attendance rate with a breakdown by status, a subject performance chart, upcoming homework, the latest published exam results, teacher feedback, learning recommendations, the portfolio, recent notifications and the school calendar.</p>
+<p>If more than one child is linked to your account, choose the child in the <span class="ui">Child</span> list at the top right. Every page with that selector (attendance, homework and timetable) remembers the child you picked. <span class="ui">Full student record</span> in the profile card opens the complete record described in section 3.4.</p>
+<div class="box"><b class="t">What you see</b>You only see children the school has linked to your account, and only results the school has published. Marks that are still being checked do not appear until the principal or examination officer publishes them.</div>
+
+<h2 id="s3-2">Attendance and explaining an absence</h2>
+<figure><img src="img/parent-attendance.jpg"><figcaption><b>Figure 3.2</b> A child's attendance with the summary on the left and the daily list on the right.</figcaption></figure>
+<p>The <span class="ui">Attendance</span> page shows the attendance rate and the count of each status for the dates in <span class="ui">From</span> and <span class="ui">To</span>, followed by one row per school day. The statuses are Present, Absent, Late, Excused, Sick leave and Early departure. You receive a notification when your child is marked absent, and a stronger alert if absences continue for several days in a row.</p>
+<p>When your child was absent or late, tell the school why:</p>
+<ol class="steps">
+  <li>Find the day in the list. Absent and late rows have an explain button.</li>
+  <li>Write the reason in <span class="ui">Explanation</span>. If you have a doctor's note or other document, attach it (PDF, image or Word file up to 20 MB).</li>
+  <li>Send it. The row now shows <span class="ui">Explanation sent</span>.</li>
+</ol>
+<p>The class teacher reviews the explanation and either accepts or rejects it, sometimes with a short note. An accepted absence is usually changed to Excused, and you see the teacher's decision on the same row.</p>
+
+<h2 id="s3-3">Homework</h2>
+<figure><img src="img/parent-homework.jpg"><figcaption><b>Figure 3.3</b> Homework for the selected child, with due dates, status and marks.</figcaption></figure>
+<p>The <span class="ui">Homework</span> page lists your child's assignments with the subject, due date and status. Overdue work is marked in red. Open an assignment to read the teacher's instructions, download any worksheet, and see what your child submitted, the mark and the teacher's feedback. Students hand in work themselves from their own account; parents can follow progress but do not submit for them.</p>
+
+<h2 id="s3-4">Results and the full student record</h2>
+<figure><img src="img/parent-child.jpg"><figcaption><b>Figure 3.4</b> The Grades tab of a student record, opened by a parent.</figcaption></figure>
+<p>The student record has tabs for <span class="ui">Overview</span>, <span class="ui">Attendance</span>, <span class="ui">Grades</span>, <span class="ui">Homework</span>, <span class="ui">Development</span> and <span class="ui">Portfolio</span>. The Grades tab shows subject averages, a progress chart over the term and every published result with its mark, percentage and letter grade. The Development tab lists positive behaviour, achievements and teacher observations that the school has shared with families.</p>
+
+<h2 id="s3-5">Portfolio and achievements</h2>
+<figure><img src="img/parent-portfolio.jpg"><figcaption><b>Figure 3.5</b> Portfolio items with their type, subject and teacher comments.</figcaption></figure>
+<p>The portfolio collects work your child is proud of: artwork, projects, written pieces and documents. Parents see items once a teacher has published them, together with any comments. Certificates and awards appear as achievements on the dashboard and in the Development tab.</p>
+
+<h2 id="s3-6">Messages</h2>
+<figure><img src="img/parent-messages.jpg"><figcaption><b>Figure 3.6</b> A conversation between a parent and a teacher.</figcaption></figure>
+<p>Messages are private conversations between you and your child's teachers. Conversations with unread replies are highlighted in the list on the left. To start one, create a new conversation, pick the teacher, write a <span class="ui">Subject</span> and your <span class="ui">Message</span>, and if it concerns one child choose them under <span class="ui">About child (optional)</span>. You can attach a file to any message.</p>
+<p>If you receive a message that is offensive or inappropriate, use <span class="ui">Report message</span>. The message goes to the school's moderators, who can hide it. Please keep messages to school matters and contact the office directly about anything urgent, because teachers may not read messages during lessons.</p>
+
+<h2 id="s3-7">Meetings with teachers</h2>
+<figure><img src="img/parent-meetings.jpg"><figcaption><b>Figure 3.7</b> Parent-teacher meeting requests and their status.</figcaption></figure>
+<ol class="steps">
+  <li>On <span class="ui">Meetings</span>, select <span class="ui">Request meeting</span>.</li>
+  <li>Choose the <span class="ui">Teacher</span> and the <span class="ui">Child</span>, describe the <span class="ui">Reason</span>, and if you like suggest a <span class="ui">Proposed date &amp; time</span>.</li>
+  <li>Send the request. Its status is Requested until the teacher answers.</li>
+</ol>
+<p>The teacher accepts it with a confirmed time (shown under <span class="ui">Scheduled for</span>) or declines it with a note, for example suggesting another week. After the meeting the teacher marks it completed. You can cancel a request with <span class="ui">Cancel</span> while it is requested or accepted.</p>
+
+<h2 id="s3-8">Announcements, timetable and notifications</h2>
+<p><span class="ui">Announcements</span> holds school-wide news and notices for your child's class. <span class="ui">Timetable</span> shows the weekly lessons for the selected child.</p>
+<figure><img src="img/notifications.jpg"><figcaption><b>Figure 3.8</b> The notification inbox. The Preferences tab sets how each kind of notification reaches you.</figcaption></figure>
+<p>Notifications tell you about new results, absences, homework, messages, announcements and events. The bell in the top bar shows how many are unread. The <span class="ui">Inbox</span> tab lists them; select one to open the related page, or use <span class="ui">Mark as read</span>. Under <span class="ui">Preferences</span> you choose, for each category, whether you want it in the app, by email or by SMS. Email and SMS only work if your school has set them up.</p>
+
+<h2 id="s3-9">Learning recommendations</h2>
+<p>SLPPCS can suggest ways to support your child, such as extra practice in one subject. These suggestions start as computer-generated estimates, and you only see one after a teacher has read it, agreed with it or rewritten it, and chosen to share it with you. Each one is labelled as an advisory AI estimate and names the teacher who reviewed it. Treat them as conversation starters with the teacher, not as a judgement of your child.</p>
+
+<!-- ============================================================ 4 -->
+<h1 class="chapter" id="c4"><span class="chapter-no">Chapter 4</span>Students</h1>
+<p class="lead">Checking what is due, handing in homework and building a portfolio.</p>
+
+<h2 id="s4-1">Your dashboard</h2>
+<figure><img src="img/student-dashboard.jpg"><figcaption><b>Figure 4.1</b> The student dashboard.</figcaption></figure>
+<p>Your dashboard shows homework that is due soon, your latest results, your attendance and announcements for your class. The side menu has <span class="ui">My homework</span>, <span class="ui">My attendance</span>, <span class="ui">My portfolio</span> and your <span class="ui">Timetable</span>.</p>
+
+<h2 id="s4-2">Handing in homework</h2>
+<figure><img src="img/student-homework.jpg"><figcaption><b>Figure 4.2</b> My homework, grouped by what is pending, submitted and graded.</figcaption></figure>
+<ol class="steps">
+  <li>Open <span class="ui">My homework</span> and select the assignment. Read the <span class="ui">Instructions</span> and download any worksheet.</li>
+  <li>Choose submit. Type your work in <span class="ui">Your answer</span>, attach files if needed (up to five), and send.</li>
+  <li>The assignment moves to Submitted. Work handed in after the deadline is marked Late, so the teacher can see it was late.</li>
+  <li>When the teacher grades it, the mark and the teacher's <span class="ui">Feedback</span> appear on the same page.</li>
+</ol>
+<div class="box tip"><b class="t">Tip</b>Submit early if you can. The due time is shown next to each assignment, and the list moves overdue work to the top.</div>
+
+<h2 id="s4-3">Portfolio, attendance and timetable</h2>
+<figure><img src="img/student-portfolio.jpg"><figcaption><b>Figure 4.3</b> A student's portfolio.</figcaption></figure>
+<p><span class="ui">My portfolio</span> shows the pieces of work collected for you, with their status (draft, reviewed or published) and your teachers' comments. Published items are visible to your parents as well. <span class="ui">My attendance</span> lists every school day with its status, and <span class="ui">Timetable</span> shows your lessons for the week with subject, teacher and room.</p>
+
+<!-- ============================================================ 5 -->
+<h1 class="chapter" id="c5"><span class="chapter-no">Chapter 5</span>Teachers</h1>
+<p class="lead">Daily attendance, homework, marks, student development and contact with families.</p>
+
+<h2 id="s5-1">Your dashboard</h2>
+<p>The teacher dashboard (Figure 2.2) starts with counters for unread parent messages, pending meeting requests and absence explanations waiting for you. <span class="ui">Assigned classes</span> lists every section and subject you teach, with a <span class="ui">Class teacher</span> badge where you are the form tutor. <span class="ui">Today's attendance</span> shows which of your sections still need a register, each with a <span class="ui">Take now</span> button. Further down are homework completion, upcoming examinations and <span class="ui">Students who may need support</span>, a short list built from grades, attendance and overdue homework that links to the AI review.</p>
+
+<h2 id="s5-2">Taking attendance</h2>
+<figure><img src="img/attendance-record.jpg"><figcaption><b>Figure 5.1</b> Recording attendance. P, A, L, E, S and D stand for Present, Absent, Late, Excused, Sick leave and Early departure.</figcaption></figure>
+<ol class="steps">
+  <li>Open <span class="ui">Attendance</span>, or select <span class="ui">Take now</span> on the dashboard.</li>
+  <li>Choose the <span class="ui">Class / section</span>. Leave <span class="ui">Session</span> empty for the daily register, or pick a subject lesson if your school records attendance per lesson. The <span class="ui">Date</span> defaults to today.</li>
+  <li>Select <span class="ui">Mark all present</span>, then change only the students who are not. Add a remark where useful, for example the arrival time of a late student.</li>
+  <li>Check the counters under the filters (<span class="ui">Present</span>, <span class="ui">Absent</span> and so on, plus <span class="ui">Unmarked</span>) and select <span class="ui">Save attendance</span>.</li>
+</ol>
+<p>Saving again for the same class and date updates the register; SLPPCS never creates duplicate records. Parents of absent students are notified straight away, and students with several absences in a row are flagged in the attendance reports.</p>
+
+<h2 id="s5-3">Reviewing absence explanations</h2>
+<figure><img src="img/attendance-explanations.jpg"><figcaption><b>Figure 5.2</b> Absence explanations sent by parents, waiting for review.</figcaption></figure>
+<p>The <span class="ui">Absence explanations</span> tab lists what parents have sent for your classes: the student, the date, how the day was recorded, the explanation and any attached document. Accept or reject each one and add a <span class="ui">Review note (optional)</span>. The parent sees your decision and the note on their attendance page.</p>
+
+<h2 id="s5-4">Setting and grading homework</h2>
+<figure><img src="img/homework-teacher.jpg"><figcaption><b>Figure 5.3</b> The homework list with submission and grading progress for each assignment.</figcaption></figure>
+<p>The four counters at the top show how many assignments you have set, how many are still open, the overall submission rate and how many submissions are waiting for a grade. To set a new assignment:</p>
+<ol class="steps">
+  <li>Select <span class="ui">New homework</span>.</li>
+  <li>Fill in <span class="ui">Title</span>, <span class="ui">Subject</span>, <span class="ui">Class / section</span>, <span class="ui">Instructions</span>, the <span class="ui">Due</span> date and time and <span class="ui">Max marks</span>.</li>
+  <li>Optionally <span class="ui">Attach worksheet or resource</span>. To give the work only to some students, tick <span class="ui">Assign to specific students only</span> and pick them.</li>
+  <li>Save. Students and their parents are notified.</li>
+</ol>
+<figure><img src="img/homework-detail.jpg"><figcaption><b>Figure 5.4</b> One assignment with each student's submission, mark and feedback.</figcaption></figure>
+<p>Open an assignment to see every student's status. For each submission read the content and attachments, enter the mark and <span class="ui">Feedback</span>, and save. Late submissions carry a <span class="ui">Late</span> chip so you can apply your school's late-work rules.</p>
+
+<h2 id="s5-5">Entering examination marks</h2>
+<figure><img src="img/exam-marks.jpg"><figcaption><b>Figure 5.5</b> An examination with its progress bar and one row per class and subject.</figcaption></figure>
+<p>Examinations are created by the examination officer or the school office (see section 6.2). Your part is the marks, which can be entered while the examination is in the <span class="ui">Marks entry</span> stage. Open <span class="ui">Examinations</span>, choose the examination, and find the rows for your classes. <span class="ui">Results entered</span> shows how many students already have a mark.</p>
+<ol class="steps">
+  <li>Select <span class="ui">View results</span> on the row for your class and subject. The marks table opens below the list.</li>
+  <li>Type each mark (it cannot exceed <span class="ui">Max marks</span>) or mark the student absent. The percentage and letter grade are worked out from the school's grading scale.</li>
+  <li>Save. You can come back and correct marks as long as the examination stays in Marks entry.</li>
+  <li>When every class has its marks, select <span class="ui">Submit for approval</span> at the top of the page. This locks marks entry, so check the <span class="ui">Results entered</span> column first.</li>
+</ol>
+<p>Parents and students do not see any of these marks until the results are approved and published.</p>
+
+<h2 id="s5-6">Student records and development</h2>
+<figure><img src="img/student-development.jpg"><figcaption><b>Figure 5.6</b> The Development tab: behaviour, achievements and observations.</figcaption></figure>
+<p><span class="ui">Students</span> lists the students in your classes. A student record has the same tabs parents see, plus <span class="ui">AI insights</span> for staff. On the <span class="ui">Development</span> tab you can add three kinds of entry:</p>
+<table>
+  <thead><tr><th style="width:22%">Entry</th><th>Use it for</th><th style="width:30%">Visibility</th></tr></thead>
+  <tbody>
+    <tr><td>Behaviour</td><td>Positive behaviour, participation, leadership, cooperation, extracurricular work and, when needed, discipline. Points can be added or deducted.</td><td>You choose: staff only, counselor only or visible to parents.</td></tr>
+    <tr><td>Achievement</td><td>Awards, competitions, certificates and milestones.</td><td>Normally visible to parents.</td></tr>
+    <tr><td>Observation</td><td>Written feedback, support recommendations or counseling notes.</td><td>Feedback can be shared with parents; counseling notes stay confidential.</td></tr>
+  </tbody>
+</table>
+<div class="box"><b class="t">Choose visibility with care</b>Discipline records and counseling notes are restricted. Only counselors, the principal and the school administrator can read restricted entries, whoever wrote them.</div>
+
+<h2 id="s5-7">Messages, meetings and announcements</h2>
+<figure><img src="img/messages-teacher.jpg"><figcaption><b>Figure 5.7</b> The teacher's conversation list and an open conversation.</figcaption></figure>
+<p>You can message the parents of students you teach, and they can message you. The dashboard counter tells you when replies are waiting. On <span class="ui">Meetings</span> you see every request parents have sent you. Use <span class="ui">Accept</span> and give the time, or <span class="ui">Decline</span> with a note, and select <span class="ui">Mark completed</span> once the meeting has taken place.</p>
+<figure><img src="img/meetings-teacher.jpg"><figcaption><b>Figure 5.8</b> Meeting requests with accept, decline and complete actions.</figcaption></figure>
+<p>On <span class="ui">Announcements</span> teachers can post to a class they teach. Choose the <span class="ui">Class / section</span> as the <span class="ui">Audience</span>, write a <span class="ui">Title</span> and <span class="ui">Message</span>, and publish; the students and their parents get a notification.</p>
+
+<h2 id="s5-8">AI insights</h2>
+<figure><img src="img/student-ai.jpg"><figcaption><b>Figure 5.9</b> The AI insights tab of a student record: learning risk with its reasons, and the trend and predicted next result per subject.</figcaption></figure>
+<p>The AI insights tab on a student record estimates the student's learning risk and the direction of their results. Each estimate shows the reasons behind it, for example a falling average or a low attendance rate, and how much each reason contributed. The <span class="ui">AI insights</span> page in the menu has two tabs: <span class="ui">Recommendation review</span> for individual students and <span class="ui">Class analytics</span> for a whole section, with the class average, attendance rate, homework completion, groups of students with similar learning patterns and unusual results.</p>
+<p>On <span class="ui">Recommendation review</span>, choose a student and select <span class="ui">Generate recommendations</span>. Each suggestion waits for review: approve it, rewrite it with <span class="ui">Override with my text</span> or reject it, and decide whether the parent and the student may see it. Nothing reaches a family until a reviewer approves it. Section 6.3 shows the review screen.</p>
+<div class="box warn"><b class="t">Advisory only</b>AI estimates are trained on limited data and can be wrong. They must not be used on their own for promotion, discipline or placement decisions. Use them to decide where to look more closely.</div>
+
+<h2 id="s5-9">Timetable, curriculum and reports</h2>
+<p><span class="ui">Timetable</span> shows your weekly lessons. <span class="ui">Curriculum</span> lists the learning objectives for your subjects by grade and term. <span class="ui">Reports</span> lets you generate attendance, homework, class performance, development and student progress reports for your own classes (Chapter 8).</p>
+
+<!-- ============================================================ 6 -->
+<h1 class="chapter" id="c6"><span class="chapter-no">Chapter 6</span>School leadership and specialist staff</h1>
+<p class="lead">For the principal, academic director, examination officer and counselor.</p>
+
+<h2 id="s6-1">The school dashboard</h2>
+<figure><img src="img/admin-dashboard.jpg"><figcaption><b>Figure 6.1</b> The school dashboard, used by administrators, leadership and counselors.</figcaption></figure>
+<p>Leadership roles, counselors and administrators share the school dashboard. It counts active students, teachers, parents and classes, shows today's attendance and the trend over the last 14 school days, the average for each subject across published results, the examination pipeline, recent announcements and recent sign-in activity. The buttons at the bottom open attendance reports, examination results and class analytics.</p>
+
+<h2 id="s6-2">The examination workflow</h2>
+<figure><img src="img/exams-list.jpg"><figcaption><b>Figure 6.2</b> The list of examinations with type, term, weight and status.</figcaption></figure>
+<p>Every examination moves through six stages, shown as a progress bar at the top of the examination page. A single button at the top right moves it to the next stage, and its label changes with the stage. Results stay hidden from families until the last stage.</p>
+<table>
+  <thead><tr><th style="width:20%">Stage</th><th>What happens</th><th style="width:30%">Who moves it on</th></tr></thead>
+  <tbody>
+    <tr><td>Draft</td><td>The examination exists and schedules are being added. <span class="ui">Mark as scheduled</span> moves it on.</td><td>Examination officer, academic director or school administrator</td></tr>
+    <tr><td>Scheduled</td><td>Dates, maximum and pass marks are set and teachers can see them. <span class="ui">Open marks entry</span> moves it on.</td><td>Same as above</td></tr>
+    <tr><td>Marks entry</td><td>Teachers enter and correct marks. <span class="ui">Submit for approval</span> moves it on.</td><td>Teachers, examination officer, academic director or school administrator</td></tr>
+    <tr><td>Pending approval</td><td>Marks are locked and waiting for checking. <span class="ui">Approve results</span> moves it on.</td><td>Principal or examination officer</td></tr>
+    <tr><td>Approved</td><td>Results are checked but still hidden from families. <span class="ui">Publish results</span> moves it on.</td><td>Principal or examination officer</td></tr>
+    <tr><td>Published</td><td>Parents and students see the results and are notified.</td><td>No further stage</td></tr>
+  </tbody>
+</table>
+<ol class="steps">
+  <li>On <span class="ui">Examinations</span>, create the examination with its <span class="ui">Name</span>, <span class="ui">Type</span>, <span class="ui">Academic year</span>, <span class="ui">Term</span>, <span class="ui">Weight</span> and <span class="ui">Grading scale</span>.</li>
+  <li>Open it and use <span class="ui">Add schedule</span> for each class and subject, with <span class="ui">Exam date</span>, <span class="ui">Max marks</span> and <span class="ui">Pass marks</span>. Then select <span class="ui">Mark as scheduled</span>.</li>
+  <li>When the papers have been sat, select <span class="ui">Open marks entry</span>. Teachers enter marks (section 5.5) and you follow progress in the <span class="ui">Results entered</span> column.</li>
+  <li>After the marks are submitted, the principal or examination officer checks them with <span class="ui">View results</span> and selects <span class="ui">Approve results</span>.</li>
+  <li>Select <span class="ui">Publish results</span>. Families are notified and the results appear on dashboards, report cards and reports.</li>
+</ol>
+<figure><img src="img/exam-detail.jpg"><figcaption><b>Figure 6.3</b> A published examination.</figcaption></figure>
+
+<h2 id="s6-3">Reviewing AI recommendations</h2>
+<figure><img src="img/principal-ai.jpg"><figcaption><b>Figure 6.4</b> Recommendation review for one student. Each card shows the suggestion, the model's reasoning, who may see it and the three review actions.</figcaption></figure>
+<p>Teachers, counselors and the principal review recommendations. Pick a student in the <span class="ui">Student</span> box; the learning risk appears on the left and the student's recommendations on the right. The filter above the cards (<span class="ui">Pending</span>, <span class="ui">Approved</span>, <span class="ui">Overridden</span>, <span class="ui">Rejected</span>, <span class="ui">All</span>) starts on the ones still waiting. Each card explains the reasoning under <span class="ui">Why (model rationale)</span> and shows whether it is visible to parents and to the student.</p>
+<ul>
+  <li><span class="ui">Approve</span> accepts the suggestion. In the confirmation you choose whether the parent and the student may see it.</li>
+  <li><span class="ui">Override with my text</span> replaces the AI wording with your own. Use it when the idea is right but the focus or tone needs changing.</li>
+  <li><span class="ui">Reject</span> discards it. Rejected suggestions never reach families.</li>
+</ul>
+<p>Teachers and counselors also have <span class="ui">Generate recommendations</span>, which runs a fresh analysis and replaces any suggestions nobody has reviewed yet. <span class="ui">Full analysis</span> opens the student's AI insights tab. Every decision is stored with the reviewer's name and the time, and parents see the reviewer's name next to the suggestion.</p>
+
+<h2 id="s6-4">Moderating reported messages</h2>
+<figure><img src="img/moderation.jpg"><figcaption><b>Figure 6.5</b> The moderation queue.</figcaption></figure>
+<p>The principal and the school administrator see <span class="ui">Moderation</span> in the menu. It lists messages that a teacher or parent reported, with the sender, the conversation and who reported it. Read the message in context, then clear it (it stays visible) or hide it (participants see that it was removed), with a <span class="ui">Moderator note (optional)</span> for the record. A hidden message can be restored later.</p>
+
+<h2 id="s6-5">Counselors</h2>
+<p>Counselors see every student in the school and the school dashboard, and they can read restricted discipline and counseling records. Write counseling notes as observations of type counseling on the student's <span class="ui">Development</span> tab; they are confidential and never reach parents. Counselors also review AI recommendations, which is a good way to spot students who need a conversation.</p>
+
+<!-- ============================================================ 7 -->
+<h1 class="chapter" id="c7"><span class="chapter-no">Chapter 7</span>School administrators</h1>
+<p class="lead">Setting up the school, managing people and keeping records in order.</p>
+
+<h2 id="s7-1">Students</h2>
+<figure><img src="img/students-list.jpg"><figcaption><b>Figure 7.1</b> The student list with search and filters.</figcaption></figure>
+<p>The <span class="ui">Students</span> page lists every student with their number, class and status. Search by name or number, and filter by section or status (active, inactive, transferred, withdrawn, suspended or graduated). Select a row to open the student record.</p>
+<p>To register a student, select <span class="ui">Add student</span> and fill in <span class="ui">First name</span>, <span class="ui">Last name</span>, <span class="ui">Date of birth</span>, <span class="ui">Gender</span>, <span class="ui">Admission date</span>, the <span class="ui">Class / section</span> and, if your school uses its own numbering, the <span class="ui">Student number</span>. If you also create a sign-in account for the student, SLPPCS shows a <span class="ui">Temporary password</span> once; copy it and hand it over securely.</p>
+<figure><img src="img/student-overview.jpg"><figcaption><b>Figure 7.2</b> A student record, Overview tab.</figcaption></figure>
+<p>The Overview tab shows the student's details, the linked parents and guardians, and a summary of progress.</p>
+
+<h2 id="s7-2">Teachers, parents and staff accounts</h2>
+<figure><img src="img/people.jpg"><figcaption><b>Figure 7.3</b> The People page, Teachers tab.</figcaption></figure>
+<p><span class="ui">People</span> has two tabs. On <span class="ui">Teachers</span>, <span class="ui">Create teacher</span> adds a teacher with <span class="ui">Employee number</span>, name, email, phone and <span class="ui">Qualification</span>, and gives you a temporary password. <span class="ui">Assign class</span> links a teacher to a <span class="ui">Class / section</span> and <span class="ui">Subject</span>, or makes them the <span class="ui">Class teacher for this section</span>.</p>
+<p>On <span class="ui">Parents / guardians</span> you create parent accounts and link them to students. For each link set the <span class="ui">Relationship</span> (mother, father, legal guardian, grandparent, sibling or other) and tick <span class="ui">Primary guardian</span> and <span class="ui">Emergency contact</span> where they apply. One parent can be linked to several children, and a child can have several guardians, each with their own account.</p>
+<p>Other staff (principal, academic director, examination officer, counselor and extra administrators) are created under <span class="ui">School admin</span> on the <span class="ui">Users</span> tab with <span class="ui">Create staff account</span>. The same tab shows each account's roles, status and last sign-in, and lets you deactivate or reactivate accounts.</p>
+
+<h2 id="s7-3">School set-up</h2>
+<figure><img src="img/school-classes.jpg"><figcaption><b>Figure 7.4</b> School admin, Classes &amp; sections tab.</figcaption></figure>
+<p><span class="ui">School admin</span> holds the structure the rest of the system depends on. Work through the tabs in this order when setting up a new school:</p>
+<table>
+  <thead><tr><th style="width:25%">Tab</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td>School profile</td><td>Name, type, address, phone, email and website.</td></tr>
+    <tr><td>Branches</td><td>Campuses; one is the main campus.</td></tr>
+    <tr><td>Departments</td><td>Subject departments that teachers and subjects belong to.</td></tr>
+    <tr><td>Academic years</td><td>Years with their start and end dates and terms. One year is current. Also the year roll-over (section 7.4).</td></tr>
+    <tr><td>Classes &amp; sections</td><td>Grade levels, classes for the current year and their sections with capacity and class teacher.</td></tr>
+    <tr><td>Subjects</td><td>Subject codes and names, each in a department.</td></tr>
+    <tr><td>Grading scales</td><td>Letter grades with percentage bands and grade points. Bands must not overlap or leave gaps.</td></tr>
+    <tr><td>Settings</td><td><span class="ui">Time zone</span>, <span class="ui">Late arrival cut-off</span>, <span class="ui">Low attendance threshold (%)</span> and <span class="ui">Log retention (days)</span>.</td></tr>
+    <tr><td>Users</td><td>Staff accounts (section 7.2).</td></tr>
+    <tr><td>Audit log</td><td>Who did what and when, with the IP address.</td></tr>
+  </tbody>
+</table>
+<figure><img src="img/school-grading.jpg"><figcaption><b>Figure 7.5</b> Grading scales.</figcaption></figure>
+
+<h2 id="s7-4">Starting a new academic year</h2>
+<p>At the end of the year use the roll-over on the <span class="ui">Academic years</span> tab. Create the <span class="ui">New academic year</span> with its dates, then map each <span class="ui">Current section</span> to the section students <span class="ui">Moves to</span>, or choose <span class="ui">Graduate (leaves the school)</span> for the final year. SLPPCS creates the new classes and enrolments and keeps the old year's records for reports. Check the mapping carefully before you confirm, because it moves every student at once.</p>
+
+<h2 id="s7-5">Timetable and curriculum</h2>
+<p>On <span class="ui">Timetable</span> choose a <span class="ui">Class section</span> and add lessons with <span class="ui">Day</span>, <span class="ui">Start</span>, <span class="ui">End</span>, <span class="ui">Subject</span>, <span class="ui">Teacher (optional)</span> and <span class="ui">Room (optional)</span>. SLPPCS refuses a lesson that would put a teacher or a class in two places at once. <span class="ui">Curriculum</span> holds the curricula for each subject and grade, with learning objectives that have a <span class="ui">Code</span>, a <span class="ui">Description</span> and an optional term.</p>
+
+<h2 id="s7-6">Attendance reports</h2>
+<figure><img src="img/attendance-reports.jpg"><figcaption><b>Figure 7.6</b> Attendance report for a section, with rates and flags.</figcaption></figure>
+<p>The <span class="ui">Reports</span> tab of the Attendance page shows, for a section and date range, each student's attendance rate, counts per status and the longest run of consecutive absences. Students below the school's low-attendance threshold or with a long absence streak carry a <span class="ui">Flagged</span> chip. Sort by rate or flag to find them quickly.</p>
+
+<h2 id="s7-7">Announcements and the audit log</h2>
+<figure><img src="img/announcements.jpg"><figcaption><b>Figure 7.7</b> Announcements.</figcaption></figure>
+<p>Administrators and the principal can post school-wide announcements that reach every account in the school. The <span class="ui">Audit log</span> tab under School admin records changes such as student registration, exam approval, report requests and settings changes, with the user, time and IP address. Use it to answer "who changed this?" questions. Activity entries older than the retention period in Settings are removed by the scheduled clean-up job.</p>
+
+<!-- ============================================================ 8 -->
+<h1 class="chapter" id="c8"><span class="chapter-no">Chapter 8</span>Reports</h1>
+<p class="lead">Generating PDF, Excel and CSV reports.</p>
+<figure><img src="img/reports.jpg"><figcaption><b>Figure 8.1</b> The Reports page with a new report on the left and the history on the right.</figcaption></figure>
+<ol class="steps">
+  <li>Open <span class="ui">Reports</span>. Under <span class="ui">New report</span> choose the <span class="ui">Report type</span>. A short description explains what it contains.</li>
+  <li>Choose the <span class="ui">Format</span> (PDF, Excel or CSV) and fill in the fields the report needs, such as a student, class, subject, examination or date range.</li>
+  <li>Select <span class="ui">Generate report</span>. Large reports are prepared in the background; the history refreshes every few seconds.</li>
+  <li>When the status turns to Completed, download the file from the history.</li>
+</ol>
+<p>The list of report types depends on your role. Teachers only get reports about their own classes, and parents and students can get a student's progress report and report card.</p>
+<table>
+  <thead><tr><th style="width:28%">Report</th><th>Contents</th><th style="width:22%">Needs</th></tr></thead>
+  <tbody>
+    <tr><td>Student progress report</td><td>Subject averages, attendance and recent results for one student.</td><td>Student</td></tr>
+    <tr><td>Report card</td><td>Term report card with grades per subject (PDF).</td><td>Student</td></tr>
+    <tr><td>Attendance report</td><td>Attendance counts and rate per student.</td><td>Class, optional dates</td></tr>
+    <tr><td>Class performance report</td><td>Average per subject for every student in a class.</td><td>Class, optional exam</td></tr>
+    <tr><td>Subject performance report</td><td>Average and pass rate for one subject across classes.</td><td>Subject, optional dates</td></tr>
+    <tr><td>School performance report</td><td>Academic average and attendance rate per class.</td><td>Optional dates</td></tr>
+    <tr><td>Homework completion report</td><td>Assigned, submitted, late and graded counts per assignment.</td><td>Class, optional dates</td></tr>
+    <tr><td>Examination report</td><td>Results summary per subject and class for one examination.</td><td>Examination</td></tr>
+    <tr><td>Student development report</td><td>Behaviour, achievements and observations summary.</td><td>Class, optional dates</td></tr>
+    <tr><td>Parent engagement report</td><td>Sign-ins, messages, meetings and explanations per parent.</td><td>Optional dates</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 9 -->
+<h1 class="chapter" id="c9"><span class="chapter-no">Chapter 9</span>Super administrator</h1>
+<p class="lead">Managing the schools on the platform.</p>
+<figure><img src="img/superadmin-schools.jpg"><figcaption><b>Figure 9.1</b> The Schools page.</figcaption></figure>
+<p>The super administrator account belongs to the organisation that runs the platform, not to a school. <span class="ui">Schools</span> lists every school with its code and status. <span class="ui">New school</span> creates a school from its <span class="ui">School name</span>, <span class="ui">School code</span>, <span class="ui">School type</span> and contact details, together with its first administrator (name and <span class="ui">Administrator email</span>). The administrator receives a temporary password and sets up the rest of the school as Chapter 7 describes.</p>
+<p>A school can be deactivated, which blocks sign-in for its users without deleting any data, and reactivated later. On the dashboard the super administrator picks which school to look at, and can open the school pages of any school.</p>
+
+<!-- ============================================================ 10 -->
+<h1 class="chapter" id="c10"><span class="chapter-no">Chapter 10</span>Privacy and who sees what</h1>
+<p class="lead">How SLPPCS limits each person to the records they need.</p>
+<p>Every school's data is separate. Staff of one school cannot find or open students, files or messages of another school, even by guessing an address. Inside a school, access follows the relationship between the person and the student.</p>
+<table>
+  <thead><tr><th style="width:24%">Record</th><th>Parents and students</th><th>Teachers</th><th style="width:28%">Leadership, counselors, admin</th></tr></thead>
+  <tbody>
+    <tr><td>Attendance</td><td>Own child / self</td><td>Students they teach</td><td>All students</td></tr>
+    <tr><td>Exam results</td><td>Published results only</td><td>Students they teach, all stages</td><td>All students, all stages</td></tr>
+    <tr><td>Homework</td><td>Own child / self</td><td>Their own assignments</td><td>All</td></tr>
+    <tr><td>Behaviour (visible to parents)</td><td>Yes</td><td>Students they teach</td><td>All</td></tr>
+    <tr><td>Discipline and counseling notes</td><td>No</td><td>Only what they wrote</td><td>Counselor, principal and school administrator</td></tr>
+    <tr><td>Portfolio</td><td>Published items</td><td>Students they teach</td><td>All</td></tr>
+    <tr><td>AI estimates</td><td>Only approved recommendations marked as shared</td><td>Students they teach</td><td>All (counselor, principal, director, admin)</td></tr>
+    <tr><td>Student documents</td><td>No</td><td>Students they teach</td><td>All</td></tr>
+    <tr><td>Messages</td><td colspan="2">Only conversations they take part in</td><td>Moderators see reported messages</td></tr>
+  </tbody>
+</table>
+<p>Uploaded files are checked for type and size (up to 20 MB) and stored outside the public website; each download is checked against the record the file belongs to. Sign-ins and changes are logged, and the scheduled clean-up job deletes logs older than the retention period.</p>
+
+<!-- ============================================================ 11 -->
+<h1 class="chapter" id="c11"><span class="chapter-no">Chapter 11</span>Troubleshooting and questions</h1>
+<p class="lead">Answers to the problems users report most often.</p>
+
+<h3>I cannot sign in.</h3>
+<p>Check the email address for typos and that Caps Lock is off. After five failed attempts the account is locked for 15 minutes. An account that the school has deactivated or not yet activated cannot sign in at all; the message on the sign-in page says which case applies. Ask the school office if the problem continues.</p>
+
+<h3>The authentication code is always rejected.</h3>
+<p>The codes depend on the time on your phone. Turn on automatic date and time in the phone's settings and try the newest code. If you replaced your phone without moving the authenticator app, contact the school office; resetting two-step sign-in needs the system's technical support.</p>
+
+<h3>I was signed out while working.</h3>
+<p>SLPPCS signs you out after 60 minutes without activity. Save registers and marks as you go to avoid losing work.</p>
+
+<h3>A parent cannot see their child.</h3>
+<p>The parent account must be linked to the student on the <span class="ui">Parents / guardians</span> tab of <span class="ui">People</span>. If the parent has more than one child, check the <span class="ui">Child</span> selector at the top of the page.</p>
+
+<h3>Exam results are missing for parents.</h3>
+<p>Results appear only after the examination is published. Check its stage on the Examinations page. If it is waiting in Pending approval, the principal or examination officer needs to approve and publish it.</p>
+
+<h3>A teacher does not see a class.</h3>
+<p>The teacher needs an assignment for that section and subject. Add it with <span class="ui">Assign class</span> on the Teachers tab.</p>
+
+<h3>A report stays in Queued or Running.</h3>
+<p>Reports are produced in the background and usually finish within a minute. Leave the page open; the history refreshes on its own. A report marked Failed shows the reason; correct the fields and generate it again.</p>
+
+<h3>No AI insights appear.</h3>
+<p>The AI service needs a few published results and some attendance history before it can estimate anything, and it may be switched off on your installation. The rest of SLPPCS works normally without it.</p>
+
+<h3>An upload is refused.</h3>
+<p>Files must be under 20 MB and of an accepted type: PDF, Word, Excel, PowerPoint, plain text or CSV, common image formats, and MP3, WAV, M4A, MP4 or WebM for audio and video. Programs and scripts are always refused, whatever their name.</p>
+
+<!-- ============================================================ A -->
+<h1 class="chapter" id="ca"><span class="chapter-no">Appendix A</span>Test accounts and test data</h1>
+<p class="lead">For people evaluating or testing the demonstration installation.</p>
+<p>The demonstration installation can be loaded with a large, realistic data set using <code>npm run db:reset:bulk</code> (see the project README). All dates are relative to the day the data was loaded, so dashboards always look current. Every account uses the password <code>Demo@12345</code>.</p>
+
+<h2 id="sa-1">Greenfield Academy</h2>
+<table>
+  <thead><tr><th style="width:36%">Account</th><th>Role and what to test with it</th></tr></thead>
+  <tbody>
+    <tr><td><span class="acct">superadmin@slppcs.local</span></td><td>Super administrator: schools, picking a school on the dashboard.</td></tr>
+    <tr><td><span class="acct">admin@demo.school</span></td><td>School administrator: people, school set-up, audit log, moderation, reports.</td></tr>
+    <tr><td><span class="acct">principal@demo.school</span></td><td>Principal: approving and publishing the Term 1 Final Examination, AI review, moderation.</td></tr>
+    <tr><td><span class="acct">exams@demo.school</span></td><td>Examination officer: the Term 2 exams in Draft and Scheduled.</td></tr>
+    <tr><td><span class="acct">director@demo.school</span></td><td>Academic director: curricula, academic structure.</td></tr>
+    <tr><td><span class="acct">counselor@demo.school</span></td><td>Counselor: restricted records and counseling notes.</td></tr>
+    <tr><td><span class="acct">teacher1@demo.school</span></td><td>Class teacher of Grade 5 A; maths and science in several sections. Unread messages, a meeting request, explanations to review.</td></tr>
+    <tr><td><span class="acct">teacher4</span> to <span class="acct">teacher14@demo.school</span></td><td>Teachers of the new sections (Grades 3 to 7).</td></tr>
+    <tr><td><span class="acct">parent1@demo.school</span></td><td>Parent of two children (Grade 5 A and Grade 6 A): child selector, notifications.</td></tr>
+    <tr><td><span class="acct">parent2@demo.school</span></td><td>Parent of a student whose results and attendance are falling: alerts and AI recommendations.</td></tr>
+    <tr><td><span class="acct">parent3@demo.school</span> upward</td><td>About 240 more parents, some with several children or sharing a child with a second guardian.</td></tr>
+    <tr><td><span class="acct">student1</span> to <span class="acct">student25@demo.school</span></td><td>Students with sign-in accounts: homework submission, portfolio.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sa-2">Accounts in special states</h2>
+<table>
+  <thead><tr><th style="width:36%">Account</th><th>State and expected behaviour</th></tr></thead>
+  <tbody>
+    <tr><td><span class="acct">parent7@demo.school</span></td><td>Locked after failed sign-ins; sign-in is refused until the lock expires or an administrator unlocks it.</td></tr>
+    <tr><td><span class="acct">parent9</span>, <span class="acct">parent11@demo.school</span></td><td>Pending activation; sign-in is refused.</td></tr>
+    <tr><td><span class="acct">parent13</span>, <span class="acct">parent15@demo.school</span></td><td>Parent not yet verified by the school.</td></tr>
+    <tr><td><span class="acct">teacher15@demo.school</span></td><td>Teacher on leave; not counted on the dashboard.</td></tr>
+    <tr><td><span class="acct">teacher16@demo.school</span></td><td>Resigned teacher with an inactive account; sign-in is refused.</td></tr>
+    <tr><td><span class="acct">teacher17@demo.school</span></td><td>Must change the password at first sign-in.</td></tr>
+    <tr><td><span class="acct">director2@demo.school</span></td><td>Inactive staff account.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sa-3">Riverside International School</h2>
+<p>A second, smaller school with its own staff, three sections and about 60 students. Sign in as <span class="acct">admin@riverside.school</span>, <span class="acct">principal@riverside.school</span>, <span class="acct">teacher1@riverside.school</span> to <span class="acct">teacher4@riverside.school</span>, <span class="acct">parent1@riverside.school</span> upward or <span class="acct">student1@riverside.school</span> upward. Use it to confirm that one school cannot see another: a Riverside administrator who opens a Greenfield student's address gets "not found".</p>
+
+<h2 id="sa-4">What the data covers</h2>
+<p>Greenfield Academy has 11 sections from Grade 3 to Grade 7, about 230 students and 17 teachers. The data includes a full term of daily attendance, absence explanations in every review state, results for four Term 1 examinations (three published, one pending approval) plus scheduled and draft Term 2 exams, weekly assessments, homework with submissions, late work and grades, behaviour including restricted discipline and counseling notes, achievements, portfolio items with images and PDFs, student photos and documents, about 60 conversations including a reported and a hidden message, meeting requests in every status, class and school announcements, past and upcoming events, notifications with email delivery logs, AI analyses and recommendations in every review state, and completed reports of every type. Students follow different patterns (strong, average, struggling, improving, declining and often absent), so the AI estimates and the "may need support" lists have meaningful content.</p>
+
+<!-- ============================================================ B -->
+<h1 class="chapter" id="cb"><span class="chapter-no">Appendix B</span>Glossary</h1>
+<p class="lead">Terms used in SLPPCS and in this guide.</p>
+<table>
+  <thead><tr><th style="width:26%">Term</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Academic year</td><td>The school year with its start and end dates. Exactly one year is current.</td></tr>
+    <tr><td>Term</td><td>A part of the academic year, such as Term 1. Exams and objectives can belong to a term.</td></tr>
+    <tr><td>Class and section</td><td>A class is a grade in one academic year (Grade 5); a section is a group within it (Grade 5 A). Students are enrolled in a section.</td></tr>
+    <tr><td>Class teacher</td><td>The teacher responsible for a section, who usually takes the daily register.</td></tr>
+    <tr><td>Session</td><td>An attendance register: the daily register or a single subject lesson.</td></tr>
+    <tr><td>Grading scale</td><td>The table that turns a percentage into a letter grade and grade points.</td></tr>
+    <tr><td>Weight</td><td>How much an examination counts toward the term average.</td></tr>
+    <tr><td>Publish</td><td>The last examination stage, when families can see results.</td></tr>
+    <tr><td>Portfolio item</td><td>A piece of student work with a status: draft, reviewed or published.</td></tr>
+    <tr><td>Observation</td><td>A written teacher note: feedback, a support recommendation or a counseling note.</td></tr>
+    <tr><td>AI estimate</td><td>An advisory prediction from the AI service. It must be reviewed by a teacher before anyone acts on it.</td></tr>
+    <tr><td>Recommendation</td><td>A suggested support action for a student, generated by the AI service or written by a teacher.</td></tr>
+    <tr><td>Two-step sign-in</td><td>Signing in with a password plus a six-digit code from an authenticator app (two-factor authentication).</td></tr>
+    <tr><td>Moderation</td><td>Review of reported messages by the principal or administrator.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

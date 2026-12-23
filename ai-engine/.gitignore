@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+models/artifacts/*.joblib
+models/artifacts/metrics.json
+datasets/generated/
