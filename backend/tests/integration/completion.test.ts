@@ -464,6 +464,38 @@ describe('multi-factor authentication (SEC-005)', () => {
     expect((await c2.post('/auth/mfa/disable', { password: PASSWORD })).status).toBe(200);
     expect((await login('counselor@demo.school')).user.mfaEnabled).toBe(false);
   });
+
+  it('lets a school administrator reset a lost second factor', async () => {
+    const c = api((await login('counselor@demo.school')).token);
+    const secret = (await c.post('/auth/mfa/setup')).body.data.secret as string;
+    expect((await c.post('/auth/mfa/enable', { code: totp(secret) })).status).toBe(200);
+    const user = await queryOne<{ id: number }>(`SELECT id FROM users WHERE email = 'counselor@demo.school'`);
+
+    expect((await teacher.post(`/users/${user!.id}/mfa/reset`)).status).toBe(403);
+    const reset = await admin.post(`/users/${user!.id}/mfa/reset`);
+    expect(reset.status).toBe(200);
+    // The old session is revoked and the next sign-in needs no code.
+    expect((await c.get('/auth/me')).status).toBe(401);
+    expect((await login('counselor@demo.school')).user.mfaEnabled).toBe(false);
+    expect((await admin.post(`/users/${user!.id}/mfa/reset`)).status).toBe(400);
+    const listed = await admin.get('/users?search=counselor@demo.school');
+    expect(listed.body.data[0].mfaEnabled).toBe(false);
+  });
+});
+
+describe('teacher records', () => {
+  it('updates department, qualification and employment status', async () => {
+    const list = await admin.get('/teachers');
+    const t = list.body.data.find((x: { email: string }) => x.email === 'teacher2@demo.school');
+    const dept = await queryOne<{ id: number }>(`SELECT id FROM departments WHERE school_id = 1 ORDER BY id LIMIT 1`);
+    const res = await admin.put(`/teachers/${t.id}`, { departmentId: dept!.id, qualification: 'MSc Physics', employmentStatus: 'on_leave' });
+    expect(res.status).toBe(200);
+    expect(res.body.data.departmentId).toBe(dept!.id);
+    expect(res.body.data.employmentStatus).toBe('on_leave');
+    const back = await admin.put(`/teachers/${t.id}`, { departmentId: null, employmentStatus: 'active' });
+    expect(back.body.data.departmentId).toBeNull();
+    expect(back.body.data.employmentStatus).toBe('active');
+  });
 });
 
 describe('teacher2 sanity', () => {

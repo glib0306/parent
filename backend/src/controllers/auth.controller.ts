@@ -299,3 +299,17 @@ export async function setUserStatus(req: Request, res: Response) {
   await audit(req, 'user.status_changed', 'user', id, { status });
   ok(res, { ok: true });
 }
+
+/** Turns off two-step sign-in for a user who lost their authenticator. They can set it up again from their profile. */
+export async function resetUserMfa(req: Request, res: Response) {
+  const ctx = auth(req);
+  const id = Number(req.params.id);
+  const user = await queryOne(`SELECT id, school_id, mfa_enabled FROM users WHERE id = ?`, [id]);
+  if (!user || (!ctx.roles.includes('super_admin') && user.school_id !== ctx.schoolId)) throw badRequest('User not found');
+  if (id === ctx.userId) throw badRequest('Use your profile to change your own two-step sign-in');
+  if (!user.mfa_enabled) throw badRequest('Two-step sign-in is not turned on for this user');
+  await execute(`UPDATE users SET mfa_enabled = 0, mfa_secret = NULL, updated_at = UTC_TIMESTAMP() WHERE id = ?`, [id]);
+  await execute(`UPDATE user_sessions SET revoked_at = UTC_TIMESTAMP() WHERE user_id = ? AND revoked_at IS NULL`, [id]);
+  await audit(req, 'user.mfa_reset', 'user', id);
+  ok(res, { ok: true });
+}

@@ -11,6 +11,7 @@ import type {
   TeacherClass,
   TeacherDashboard,
   TeacherListItem,
+  UpdateTeacherRequest,
 } from '@/interfaces';
 import { apiGet, apiGetPaged, apiPost, apiPut } from './api';
 
@@ -31,7 +32,7 @@ export const teacherService = {
   list: (search?: string) => apiGet<TeacherListItem[]>('/teachers', { search }),
   create: (body: CreateTeacherRequest) => apiPost<CreatedAccount>('/teachers', body),
   get: (id: number) => apiGet<TeacherListItem>(`/teachers/${id}`),
-  update: (id: number, body: Partial<CreateTeacherRequest>) => apiPut<TeacherListItem>(`/teachers/${id}`, body),
+  update: (id: number, body: UpdateTeacherRequest) => apiPut<TeacherListItem>(`/teachers/${id}`, body),
   classes: (id: number) => apiGet<TeacherClass[]>(`/teachers/${id}/classes`),
   assign: (id: number, body: TeacherAssignmentRequest) => apiPost<unknown>(`/teachers/${id}/assignments`, body),
   dashboard: (id: number) => apiGet<TeacherDashboard>(`/teachers/${id}/dashboard`),

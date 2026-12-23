@@ -215,6 +215,7 @@ export interface PortfolioItem {
   /** v1.1 */
   file?: FileRef | null;
   submittedBy?: string | null;
+  subjectId?: number | null;
 }
 
 export interface StudentProgressSubject {
@@ -357,6 +358,19 @@ export interface TeacherListItem {
   phone?: string | null;
   employeeNo?: string | null;
   qualification?: string | null;
+  employmentStatus?: EmploymentStatus | string | null;
+  departmentId?: number | null;
+  departmentName?: string | null;
+}
+
+export type EmploymentStatus = 'active' | 'on_leave' | 'resigned' | 'retired' | 'terminated';
+export const EMPLOYMENT_STATUSES: EmploymentStatus[] = ['active', 'on_leave', 'resigned', 'retired', 'terminated'];
+
+export interface UpdateTeacherRequest {
+  phone?: string;
+  departmentId?: number | null;
+  qualification?: string;
+  employmentStatus?: EmploymentStatus;
 }
 
 export interface CreateTeacherRequest {
@@ -771,6 +785,19 @@ export interface SchoolEvent {
   location: string | null;
 }
 
+export type SchoolEventType = 'general' | 'exam' | 'holiday' | 'parent_meeting' | 'activity';
+export const SCHOOL_EVENT_TYPES: SchoolEventType[] = ['general', 'exam', 'holiday', 'parent_meeting', 'activity'];
+
+export interface CreateEventRequest {
+  title: string;
+  description?: string;
+  eventType: SchoolEventType;
+  startAt: string;
+  endAt?: string;
+  location?: string;
+  notify?: boolean;
+}
+
 /* ------------------------------------------------------------------ */
 /* AI (advisory only)                                                  */
 /* ------------------------------------------------------------------ */
@@ -1008,6 +1035,8 @@ export interface StudentImportResult {
     sectionName: string | null;
     parentEmail: string | null;
   }[];
+  /** Temporary passwords for parent accounts the import created. */
+  credentials?: { email: string; temporaryPassword: string }[];
 }
 
 export interface TermComparison {
@@ -1164,6 +1193,8 @@ export interface UserListItem {
   status: UserStatus | string;
   roles: RoleCode[];
   lastLoginAt: string | null;
+  mfaEnabled?: boolean;
+  mustChangePassword?: boolean;
 }
 
 /** NOT SPECIFIED IN API.md: item shape of GET /audit-logs. Read defensively. */

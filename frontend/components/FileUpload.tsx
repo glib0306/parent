@@ -146,7 +146,7 @@ export default function FileAttachmentsField({
         />
       )}
       <Typography variant="caption" color="text.secondary">
-        {helperText || `${max > 1 ? `Up to ${max} files, ` : ''}max ${MAX_UPLOAD_MB} MB each.`}
+        {helperText || (max > 1 ? `Up to ${max} files, max ${MAX_UPLOAD_MB} MB each.` : `Max ${MAX_UPLOAD_MB} MB.`)}
       </Typography>
     </Stack>
   );

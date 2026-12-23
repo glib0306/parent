@@ -219,6 +219,7 @@ export function UsersTab() {
   const [createOpen, setCreateOpen] = useState(false);
   const [created, setCreated] = useState<{ label: string; password: string | null } | null>(null);
   const [pending, setPending] = useState<{ user: UserListItem; status: UserStatus } | null>(null);
+  const [mfaUser, setMfaUser] = useState<UserListItem | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => setPage(1), [q, role, pageSize]);
@@ -243,6 +244,21 @@ export function UsersTab() {
     }
   };
 
+  const resetMfa = async () => {
+    if (!mfaUser) return;
+    setBusy(true);
+    try {
+      await userService.resetMfa(mfaUser.id);
+      toast.success(`Two-step sign-in is off for ${fullName(mfaUser)}. They can turn it on again from their profile.`);
+      setMfaUser(null);
+      list.reload();
+    } catch (e) {
+      toast.error(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const columns: Column<UserListItem>[] = [
     { key: 'name', label: 'Name', value: (u) => fullName(u), render: (u) => fullName(u) },
     { key: 'email', label: 'Email', hideOnMobile: true },
@@ -256,6 +272,26 @@ export function UsersTab() {
           ))}
         </Stack>
       ),
+    },
+    {
+      key: 'mfaEnabled',
+      label: 'Two-step sign-in',
+      hideOnMobile: true,
+      render: (u) =>
+        u.mfaEnabled ? (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Chip size="small" color="success" variant="outlined" label="On" />
+            {!(me && me.id === u.id) && (
+              <Button size="small" onClick={() => setMfaUser(u)} aria-label={`Reset two-step sign-in for ${fullName(u)}`}>
+                Reset
+              </Button>
+            )}
+          </Stack>
+        ) : (
+          <Typography variant="body2" color="text.secondary">
+            Off
+          </Typography>
+        ),
     },
     { key: 'lastLoginAt', label: 'Last sign-in', hideOnMobile: true, render: (u) => (u.lastLoginAt ? formatDateTime(u.lastLoginAt) : 'Never') },
     {
@@ -325,6 +361,20 @@ export function UsersTab() {
           </FormControl>
         }
         emptyTitle="No users found"
+      />
+      <ConfirmDialog
+        open={Boolean(mfaUser)}
+        title="Reset two-step sign-in"
+        message={
+          mfaUser
+            ? `This turns off two-step sign-in for ${fullName(mfaUser)} (${mfaUser.email}) and signs them out on every device. Use it when they have lost their authenticator app. Confirm who they are before you do this.`
+            : ''
+        }
+        confirmLabel="Reset"
+        destructive
+        loading={busy}
+        onConfirm={resetMfa}
+        onClose={() => setMfaUser(null)}
       />
       <ConfirmDialog
         open={Boolean(pending)}

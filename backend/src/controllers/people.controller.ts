@@ -173,7 +173,7 @@ export async function listTeachers(req: Request, res: Response) {
     params.push(like(search), like(search), like(search));
   }
   const rows = await query(
-    `SELECT t.id, t.user_id, t.employee_no, t.employment_status, t.qualification, u.first_name, u.last_name, u.email, u.phone,
+    `SELECT t.id, t.user_id, t.employee_no, t.employment_status, t.department_id, t.qualification, u.first_name, u.last_name, u.email, u.phone,
             d.name AS department_name
        FROM teachers t JOIN users u ON u.id = t.user_id LEFT JOIN departments d ON d.id = t.department_id
       WHERE ${where.join(' AND ')} ORDER BY u.last_name, u.first_name`,
@@ -187,6 +187,7 @@ function mapTeacher(r: any) {
   return {
     id: r.id, userId: r.user_id, employeeNo: r.employee_no, employmentStatus: r.employment_status, qualification: r.qualification,
     firstName: r.first_name, lastName: r.last_name, email: r.email, phone: r.phone, departmentName: r.department_name,
+    departmentId: r.department_id || null,
   };
 }
 
@@ -224,7 +225,7 @@ export async function createTeacher(req: Request, res: Response) {
 
 async function loadTeacher(req: Request, id: number) {
   const row = await queryOne(
-    `SELECT t.id, t.school_id, t.user_id, t.employee_no, t.employment_status, t.qualification, u.first_name, u.last_name, u.email, u.phone,
+    `SELECT t.id, t.school_id, t.user_id, t.employee_no, t.employment_status, t.department_id, t.qualification, u.first_name, u.last_name, u.email, u.phone,
             d.name AS department_name
        FROM teachers t JOIN users u ON u.id = t.user_id LEFT JOIN departments d ON d.id = t.department_id WHERE t.id = ?`,
     [id],

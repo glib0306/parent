@@ -46,6 +46,7 @@ export function buildRouter(): Router {
   r.post('/auth/mfa/disable', authLimiter, body(authC.mfaDisableSchema), h(authC.mfaDisable));
   r.post('/auth/register', can('users.manage'), body(authC.registerSchema), h(authC.register));
   r.put('/users/:id/status', can('users.manage'), body(authC.statusSchema), h(authC.setUserStatus));
+  r.post('/users/:id/mfa/reset', can('users.manage'), h(authC.resetUserMfa));
   r.get('/users', can('users.manage'), h(system.listUsers));
   r.get('/audit-logs', can('audit.view'), h(system.auditLogs));
 

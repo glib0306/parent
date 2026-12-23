@@ -20,7 +20,8 @@ export type NavIcon =
   | 'curriculum'
   | 'timetable'
   | 'moderation'
-  | 'portfolio';
+  | 'portfolio'
+  | 'events';
 
 export interface NavItem {
   href: string;
@@ -48,6 +49,8 @@ export const ACCESS = {
 
 const MEETING_ROLES: RoleCode[] = ['teacher', 'counselor', 'parent', 'principal', 'school_admin'];
 const EXAM_PAGE_ROLES: RoleCode[] = [...ADMIN_ROLES, 'teacher'];
+/** Events belong to a school; the platform administrator has none. */
+const SCHOOL_ROLES: RoleCode[] = ALL_ROLES.filter((r) => r !== 'super_admin');
 
 export const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', label: 'Dashboard', icon: 'dashboard', roles: ALL_ROLES },
@@ -70,6 +73,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/messages', label: 'Messages', icon: 'messages', roles: ALL_ROLES },
   { href: '/announcements', label: 'Announcements', icon: 'announcements', roles: ALL_ROLES },
   { href: '/meetings', label: 'Meetings', icon: 'meetings', roles: MEETING_ROLES },
+  { href: '/events', label: 'Events', icon: 'events', roles: SCHOOL_ROLES },
   {
     href: '/students/portfolio',
     label: 'My portfolio',
@@ -105,6 +109,7 @@ export const ROUTE_ROLES: Record<string, RoleCode[]> = {
   '/examinations': EXAM_PAGE_ROLES,
   '/examinations/[id]': EXAM_PAGE_ROLES,
   '/meetings': MEETING_ROLES,
+  '/events': SCHOOL_ROLES,
   '/ai': STAFF_ROLES,
   '/admin/people': PEOPLE_MANAGER_ROLES,
   '/admin/school': PEOPLE_MANAGER_ROLES,

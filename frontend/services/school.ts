@@ -35,6 +35,7 @@ export const userService = {
   list: (params: { search?: string; role?: string; page?: number; pageSize?: number }) =>
     apiGetPaged<UserListItem>('/users', params),
   setStatus: (id: number, status: UserStatus) => apiPut<unknown>(`/users/${id}/status`, { status }),
+  resetMfa: (id: number) => apiPost<unknown>(`/users/${id}/mfa/reset`, {}),
 };
 
 /** Platform administration (super_admin). */

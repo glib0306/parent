@@ -10,11 +10,16 @@ import {
   FormControl,
   Grid,
   InputLabel,
+  Menu,
   MenuItem,
   Select,
+  Stack,
   TextField,
 } from '@mui/material';
 import PersonAddAlt1Outlined from '@mui/icons-material/PersonAddAlt1Outlined';
+import FileUploadOutlined from '@mui/icons-material/FileUploadOutlined';
+import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined';
+import ImportStudentsDialog from '@/components/students/ImportStudentsDialog';
 import type { CreateStudentRequest, Paged, Student } from '@/interfaces';
 import PageHeader from '@/components/PageHeader';
 import DataTable, { Column } from '@/components/DataTable';
@@ -36,9 +41,25 @@ const STATUS_OPTIONS = ['active', 'inactive', 'graduated', 'transferred', 'withd
 
 export default function StudentsPage() {
   const router = useRouter();
-  const { hasRole } = useAuth();
+  const { hasRole, hasPermission } = useAuth();
   const toast = useToast();
   const canCreate = hasRole(...PEOPLE_MANAGER_ROLES);
+  const canManage = hasPermission('students.manage');
+  const [importOpen, setImportOpen] = useState(false);
+  const [exportAnchor, setExportAnchor] = useState<HTMLElement | null>(null);
+  const [exporting, setExporting] = useState(false);
+
+  const exportAs = async (format: 'csv' | 'xlsx') => {
+    setExportAnchor(null);
+    setExporting(true);
+    try {
+      await studentService.export(format);
+    } catch (e) {
+      toast.error(e);
+    } finally {
+      setExporting(false);
+    }
+  };
   const { sections } = useSections();
 
   const [search, setSearch] = useState('');
@@ -91,10 +112,34 @@ export default function StudentsPage() {
         title="Students"
         subtitle="Search and filter student records."
         actions={
-          canCreate ? (
-            <Button variant="contained" startIcon={<PersonAddAlt1Outlined />} onClick={() => setDialogOpen(true)}>
-              Add student
-            </Button>
+          canCreate || canManage ? (
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+              {canManage && (
+                <>
+                  <LoadingButton
+                    variant="outlined"
+                    startIcon={<FileDownloadOutlined />}
+                    loading={exporting}
+                    onClick={(e: React.MouseEvent<HTMLButtonElement>) => setExportAnchor(e.currentTarget)}
+                    aria-haspopup="menu"
+                  >
+                    Export
+                  </LoadingButton>
+                  <Menu anchorEl={exportAnchor} open={Boolean(exportAnchor)} onClose={() => setExportAnchor(null)}>
+                    <MenuItem onClick={() => exportAs('xlsx')}>Excel (.xlsx)</MenuItem>
+                    <MenuItem onClick={() => exportAs('csv')}>CSV (.csv)</MenuItem>
+                  </Menu>
+                  <Button variant="outlined" startIcon={<FileUploadOutlined />} onClick={() => setImportOpen(true)}>
+                    Import
+                  </Button>
+                </>
+              )}
+              {canCreate && (
+                <Button variant="contained" startIcon={<PersonAddAlt1Outlined />} onClick={() => setDialogOpen(true)}>
+                  Add student
+                </Button>
+              )}
+            </Stack>
           ) : undefined
         }
       />
@@ -162,6 +207,7 @@ export default function StudentsPage() {
           }}
         />
       )}
+      {canManage && <ImportStudentsDialog open={importOpen} onClose={() => setImportOpen(false)} onImported={list.reload} />}
     </>
   );
 }

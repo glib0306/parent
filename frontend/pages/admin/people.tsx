@@ -19,7 +19,10 @@ import {
 } from '@mui/material';
 import PersonAddAlt1Outlined from '@mui/icons-material/PersonAddAlt1Outlined';
 import LinkOutlined from '@mui/icons-material/LinkOutlined';
-import type { CreatedAccount, Paged, ParentListItem, Student, TeacherListItem } from '@/interfaces';
+import type { CreatedAccount, Department, EmploymentStatus, Paged, ParentListItem, Student, TeacherListItem } from '@/interfaces';
+import { EMPLOYMENT_STATUSES } from '@/interfaces';
+import StatusChip from '@/components/StatusChip';
+import { schoolService } from '@/services/school';
 import PageHeader from '@/components/PageHeader';
 import DataTable, { Column } from '@/components/DataTable';
 import LoadingButton from '@/components/LoadingButton';
@@ -34,7 +37,7 @@ import { academicService } from '@/services/academics';
 import { toApiError } from '@/services/api';
 import { applyApiErrors, fieldState, muiField } from '@/utils/forms';
 import { EMAIL_PATTERN } from '@/utils/validation';
-import { fullName } from '@/utils/format';
+import { fullName, humanize } from '@/utils/format';
 
 const RELATIONSHIPS = ['mother', 'father', 'guardian', 'grandparent', 'sibling', 'other'];
 
@@ -74,20 +77,34 @@ function TeachersTab({ onCreated }: { onCreated: (label: string, a: CreatedAccou
   const list = useApi<TeacherListItem[]>(() => teacherService.list(q || undefined), [q]);
   const [createOpen, setCreateOpen] = useState(false);
   const [assigning, setAssigning] = useState<TeacherListItem | null>(null);
+  const [editing, setEditing] = useState<TeacherListItem | null>(null);
 
   const columns: Column<TeacherListItem>[] = [
     { key: 'employeeNo', label: 'Employee no.', render: (t) => t.employeeNo || '—' },
     { key: 'name', label: 'Name', sortable: true, value: (t) => fullName(t), render: (t) => fullName(t) },
     { key: 'email', label: 'Email', render: (t) => t.email || '—' },
     { key: 'phone', label: 'Phone', hideOnMobile: true, render: (t) => t.phone || '—' },
+    { key: 'departmentName', label: 'Department', hideOnMobile: true, render: (t) => t.departmentName || '—' },
+    {
+      key: 'employmentStatus',
+      label: 'Status',
+      sortable: true,
+      value: (t) => t.employmentStatus || '',
+      render: (t) => (t.employmentStatus ? <StatusChip status={t.employmentStatus} label={humanize(t.employmentStatus)} /> : '—'),
+    },
     {
       key: 'actions',
       label: '',
       align: 'right',
       render: (t) => (
-        <Button size="small" variant="outlined" onClick={() => setAssigning(t)}>
-          Assign class
-        </Button>
+        <Stack direction="row" spacing={1} justifyContent="flex-end">
+          <Button size="small" onClick={() => setEditing(t)}>
+            Edit
+          </Button>
+          <Button size="small" variant="outlined" onClick={() => setAssigning(t)}>
+            Assign class
+          </Button>
+        </Stack>
       ),
     },
   ];
@@ -123,7 +140,147 @@ function TeachersTab({ onCreated }: { onCreated: (label: string, a: CreatedAccou
         }}
       />
       <AssignDialog teacher={assigning} onClose={() => setAssigning(null)} />
+      <EditTeacherDialog
+        teacher={editing}
+        onClose={() => setEditing(null)}
+        onSaved={() => {
+          setEditing(null);
+          list.reload();
+        }}
+      />
     </>
+  );
+}
+
+interface EditTeacherForm {
+  phone: string;
+  departmentId: number | '';
+  qualification: string;
+  employmentStatus: EmploymentStatus;
+}
+
+const LEAVING: EmploymentStatus[] = ['resigned', 'retired', 'terminated'];
+
+function EditTeacherDialog({ teacher, onClose, onSaved }: { teacher: TeacherListItem | null; onClose: () => void; onSaved: () => void }) {
+  const toast = useToast();
+  const departments = useApi<Department[]>(() => schoolService.departments(), [], Boolean(teacher));
+  const {
+    register,
+    control,
+    handleSubmit,
+    reset,
+    watch,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<EditTeacherForm>({ defaultValues: { phone: '', departmentId: '', qualification: '', employmentStatus: 'active' } });
+  const status = watch('employmentStatus');
+
+  useEffect(() => {
+    if (teacher) {
+      reset({
+        phone: teacher.phone || '',
+        departmentId: teacher.departmentId || '',
+        qualification: teacher.qualification || '',
+        employmentStatus: (teacher.employmentStatus as EmploymentStatus) || 'active',
+      });
+    }
+  }, [teacher, reset]);
+
+  const onSubmit = async (v: EditTeacherForm) => {
+    if (!teacher) return;
+    try {
+      await teacherService.update(teacher.id, {
+        phone: v.phone.trim(),
+        departmentId: v.departmentId === '' ? null : Number(v.departmentId),
+        qualification: v.qualification.trim(),
+        employmentStatus: v.employmentStatus,
+      });
+      toast.success(`${fullName(teacher)} updated.`);
+      onSaved();
+    } catch (e) {
+      const err = toApiError(e);
+      if (!applyApiErrors<EditTeacherForm>(err, setError, ['phone', 'departmentId', 'qualification', 'employmentStatus'])) toast.error(err);
+    }
+  };
+
+  const leaving = LEAVING.indexOf(status) !== -1 && LEAVING.indexOf((teacher && teacher.employmentStatus) as EmploymentStatus) === -1;
+  const returning = LEAVING.indexOf(status) === -1 && LEAVING.indexOf((teacher && teacher.employmentStatus) as EmploymentStatus) !== -1;
+
+  return (
+    <Dialog open={Boolean(teacher)} onClose={isSubmitting ? undefined : onClose} maxWidth="sm" fullWidth aria-labelledby="edit-teacher-title">
+      <form noValidate onSubmit={handleSubmit(onSubmit)}>
+        <DialogTitle id="edit-teacher-title">Edit {teacher ? fullName(teacher) : 'teacher'}</DialogTitle>
+        <DialogContent dividers>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            {teacher ? `${teacher.email || ''}${teacher.employeeNo ? ` · ${teacher.employeeNo}` : ''}` : ''}
+          </Typography>
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}>
+              <TextField label="Phone" type="tel" inputProps={{ maxLength: 40 }} {...muiField(register, 'phone')} {...fieldState(errors.phone)} />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <Controller
+                name="departmentId"
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    select
+                    label="Department"
+                    id="edit-teacher-department"
+                    {...field}
+                    onChange={(e) => field.onChange(e.target.value === '' ? '' : Number(e.target.value))}
+                    {...fieldState(errors.departmentId)}
+                  >
+                    <MenuItem value="">No department</MenuItem>
+                    {(departments.data || []).map((d) => (
+                      <MenuItem key={d.id} value={d.id}>
+                        {d.name}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                )}
+              />
+            </Grid>
+            <Grid item xs={12}>
+              <TextField label="Qualification" inputProps={{ maxLength: 191 }} {...muiField(register, 'qualification')} {...fieldState(errors.qualification)} />
+            </Grid>
+            <Grid item xs={12}>
+              <Controller
+                name="employmentStatus"
+                control={control}
+                render={({ field }) => (
+                  <TextField select label="Employment status" id="edit-teacher-status" {...field}>
+                    {EMPLOYMENT_STATUSES.map((s) => (
+                      <MenuItem key={s} value={s}>
+                        {humanize(s)}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                )}
+              />
+            </Grid>
+          </Grid>
+          {returning && (
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+              The sign-in account stays inactive. Reactivate it under School admin, Users.
+            </Typography>
+          )}
+          {leaving && (
+            <Typography variant="body2" color="error" sx={{ mt: 2 }}>
+              Saving this status deactivates the teacher&apos;s account and signs them out everywhere.
+            </Typography>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={onClose} disabled={isSubmitting}>
+            Cancel
+          </Button>
+          <LoadingButton type="submit" variant="contained" loading={isSubmitting}>
+            Save changes
+          </LoadingButton>
+        </DialogActions>
+      </form>
+    </Dialog>
   );
 }
 

@@ -48,6 +48,7 @@ import MenuBookOutlined from '@mui/icons-material/MenuBookOutlined';
 import CalendarViewWeekOutlined from '@mui/icons-material/CalendarViewWeekOutlined';
 import GavelOutlined from '@mui/icons-material/GavelOutlined';
 import CollectionsBookmarkOutlined from '@mui/icons-material/CollectionsBookmarkOutlined';
+import EventOutlined from '@mui/icons-material/EventOutlined';
 import { useAuth } from '@/contexts/AuthContext';
 import { useThemeMode } from '@/contexts/ThemeModeContext';
 import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
@@ -76,6 +77,7 @@ const ICONS: Record<NavIcon, React.ReactElement> = {
   timetable: <CalendarViewWeekOutlined />,
   moderation: <GavelOutlined />,
   portfolio: <CollectionsBookmarkOutlined />,
+  events: <EventOutlined />,
 };
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {

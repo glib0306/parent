@@ -167,7 +167,7 @@ interface PortfolioItem { id: number; title: string; itemType: string; descripti
 | GET | /teachers?search= | |
 | POST | /teachers | `{ email, firstName, lastName, phone?, employeeNo?, departmentId?, qualification? }` → `{ id, userId, temporaryPassword }` |
 | GET | /teachers/:id | |
-| PUT | /teachers/:id | |
+| PUT | /teachers/:id | `{ phone?, departmentId? (null clears), qualification?, employmentStatus? }`; resigned, retired or terminated deactivate the account. Teacher objects include `departmentId`, `departmentName` and `employmentStatus` |
 | GET | /teachers/:id/classes | `TeacherClass[]` |
 | POST | /teachers/:id/assignments | `{ classSectionId, subjectId?, isClassTeacher? }` |
 
@@ -402,9 +402,10 @@ Report types: `student_progress`, `report_card`, `attendance`, `class_performanc
 | GET | /schools | super admin: `[{ id, code, name, schoolType, isActive, students, teachers }]` |
 | POST | /schools | super admin: `{ code, name, schoolType, address?, phone?, email?, admin: { email, firstName, lastName } }` → `{ id, adminUserId, temporaryPassword }` |
 | PUT | /schools/:id | super admin: `{ name?, isActive? }` |
-| GET | /users?search=&role= | admin: paginated `[{ id, email, firstName, lastName, status, roles, lastLoginAt }]` |
+| GET | /users?search=&role= | admin: paginated `[{ id, email, firstName, lastName, status, roles, lastLoginAt, mfaEnabled, mustChangePassword }]` |
 | POST | /auth/register | admin creates a staff account (principal, academic_director, exam_officer, counselor, school_admin) |
 | PUT | /users/:id/status | `{ status: 'active'\|'inactive'\|'locked' }` |
+| POST | /users/:id/mfa/reset | admin (`users.manage`): turns off two-step sign-in for a user who lost their authenticator and revokes their sessions. 400 for your own account or when MFA is off |
 | GET | /audit-logs?page= | admin |
 
 ## Curriculum and timetable

@@ -4,8 +4,6 @@ import { Controller, useForm } from 'react-hook-form';
 import {
   Box,
   Button,
-  Card,
-  CardContent,
   Chip,
   Dialog,
   DialogActions,
@@ -28,7 +26,6 @@ import AddOutlined from '@mui/icons-material/AddOutlined';
 import type {
   AiStudentAnalysis,
   Guardian,
-  PortfolioItem,
   Recommendation,
   Student,
   StudentAttendance,
@@ -57,14 +54,16 @@ import { aiService } from '@/services/ai';
 import { fieldState, muiField } from '@/utils/forms';
 import { formatDate, formatNumber, formatPercent, formatShortDate, fullName, humanize, isoDate } from '@/utils/format';
 import { STAFF_ROLES } from '@/utils/roles';
+import { DocumentsTab, PortfolioTab, StudentActions, StudentPhoto, TermComparisonCard } from '@/components/students/StudentRecordTools';
 
-type TabKey = 'overview' | 'attendance' | 'grades' | 'homework' | 'development' | 'portfolio' | 'ai';
+type TabKey = 'overview' | 'attendance' | 'grades' | 'homework' | 'development' | 'portfolio' | 'documents' | 'ai';
 
 export default function StudentDetailPage() {
   const router = useRouter();
   const id = Number(router.query.id);
-  const { hasRole } = useAuth();
+  const { hasRole, hasPermission } = useAuth();
   const isStaff = hasRole(...STAFF_ROLES);
+  const canManage = hasPermission('students.manage');
 
   const tabs: { key: TabKey; label: string }[] = [
     { key: 'overview', label: 'Overview' },
@@ -73,6 +72,7 @@ export default function StudentDetailPage() {
     { key: 'homework', label: 'Homework' },
     { key: 'development', label: 'Development' },
     { key: 'portfolio', label: 'Portfolio' },
+    ...(isStaff ? [{ key: 'documents' as TabKey, label: 'Documents' }] : []),
     ...(isStaff ? [{ key: 'ai' as TabKey, label: 'AI insights' }] : []),
   ];
   const queryTab = typeof router.query.tab === 'string' ? (router.query.tab as TabKey) : 'overview';
@@ -92,6 +92,7 @@ export default function StudentDetailPage() {
       <PageHeader
         title={fullName(s)}
         breadcrumbs={isStaff ? [{ label: 'Students', href: '/students' }, { label: fullName(s) }] : undefined}
+        actions={<StudentActions student={s} canManage={canManage} onChanged={student.reload} />}
         subtitle={
           <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
             <span>{s.studentNo}</span>
@@ -115,12 +116,13 @@ export default function StudentDetailPage() {
         </Tabs>
       </Paper>
       <Box role="tabpanel" id={`tabpanel-${tab}`} aria-labelledby={`tab-${tab}`}>
-        {tab === 'overview' && <OverviewTab student={s} isStaff={isStaff} />}
+        {tab === 'overview' && <OverviewTab student={s} isStaff={isStaff} canManage={canManage} onChanged={student.reload} />}
         {tab === 'attendance' && <AttendanceTab studentId={s.id} />}
         {tab === 'grades' && <GradesTab studentId={s.id} />}
         {tab === 'homework' && <HomeworkTab studentId={s.id} />}
         {tab === 'development' && <DevelopmentTab studentId={s.id} isStaff={isStaff} />}
         {tab === 'portfolio' && <PortfolioTab studentId={s.id} />}
+        {tab === 'documents' && isStaff && <DocumentsTab studentId={s.id} canManage={canManage} />}
         {tab === 'ai' && isStaff && <AiTab studentId={s.id} />}
       </Box>
     </>
@@ -129,7 +131,17 @@ export default function StudentDetailPage() {
 
 /* ---------------------------------------------------------------- */
 
-function OverviewTab({ student, isStaff }: { student: Student; isStaff: boolean }) {
+function OverviewTab({
+  student,
+  isStaff,
+  canManage,
+  onChanged,
+}: {
+  student: Student;
+  isStaff: boolean;
+  canManage: boolean;
+  onChanged: () => void;
+}) {
   const progress = useApi<StudentProgress>(() => studentService.progress(student.id), [student.id]);
   const guardians = useApi<Guardian[]>(() => studentService.guardians(student.id), [student.id], isStaff);
 
@@ -139,7 +151,11 @@ function OverviewTab({ student, isStaff }: { student: Student; isStaff: boolean 
         <Stack spacing={2.5}>
           <StatCard label="Overall average" value={progress.data ? formatPercent(progress.data.overallAverage) : '—'} loading={progress.loading} />
           <SectionCard title="Details">
+            <Box sx={{ mb: 2 }}>
+              <StudentPhoto student={student} canManage={canManage} onChanged={onChanged} />
+            </Box>
             <Stack spacing={1}>
+              <Detail label="Student number" value={student.studentNo} />
               <Detail label="Date of birth" value={formatDate(student.dateOfBirth)} />
               <Detail label="Gender" value={student.gender ? humanize(student.gender) : '—'} />
               <Detail label="Admission date" value={formatDate(student.admissionDate)} />
@@ -258,10 +274,13 @@ function GradesTab({ studentId }: { studentId: number }) {
   const grades = useApi<StudentGrade[]>(() => studentService.grades(studentId), [studentId]);
   if (grades.loading && !grades.data) return <LoadingState />;
   return (
-    <SectionCard title="Examination results" subheader="Parents and students see published results only">
-      <ErrorAlert error={grades.error} onRetry={grades.reload} />
-      {grades.data && <ResultsTable results={grades.data} />}
-    </SectionCard>
+    <Stack spacing={2.5}>
+      <SectionCard title="Examination results" subheader="Parents and students see published results only">
+        <ErrorAlert error={grades.error} onRetry={grades.reload} />
+        {grades.data && <ResultsTable results={grades.data} />}
+      </SectionCard>
+      <TermComparisonCard studentId={studentId} />
+    </Stack>
   );
 }
 
@@ -491,53 +510,6 @@ function DevelopmentTab({ studentId, isStaff }: { studentId: number; isStaff: bo
 }
 
 /* ---------------------------------------------------------------- */
-
-function PortfolioTab({ studentId }: { studentId: number }) {
-  const items = useApi<PortfolioItem[]>(() => studentService.portfolio(studentId), [studentId]);
-  if (items.loading && !items.data) return <LoadingState />;
-  return (
-    <>
-      <ErrorAlert error={items.error} onRetry={items.reload} />
-      {items.data && !items.data.length && <EmptyState title="No portfolio items yet" />}
-      <Grid container spacing={2.5}>
-        {(items.data || []).map((p) => (
-          <Grid item xs={12} sm={6} lg={4} key={p.id}>
-            <Card sx={{ height: '100%' }}>
-              <CardContent>
-                <Stack direction="row" spacing={1} sx={{ mb: 1 }} flexWrap="wrap" useFlexGap>
-                  <Chip size="small" label={humanize(p.itemType)} />
-                  <StatusChip status={p.status} />
-                  {p.subjectName && <Chip size="small" variant="outlined" label={p.subjectName} />}
-                </Stack>
-                <Typography variant="subtitle1">{p.title}</Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {formatDate(p.createdAt)}
-                </Typography>
-                {p.description && (
-                  <Typography variant="body2" sx={{ mt: 1 }}>
-                    {p.description}
-                  </Typography>
-                )}
-                {p.comments.length > 0 && (
-                  <Box sx={{ mt: 2 }}>
-                    <Typography variant="overline" color="text.secondary">
-                      Comments
-                    </Typography>
-                    {p.comments.map((c) => (
-                      <Typography key={c.id} variant="body2" sx={{ mt: 0.5 }}>
-                        <strong>{c.author}:</strong> {c.comment}
-                      </Typography>
-                    ))}
-                  </Box>
-                )}
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
-    </>
-  );
-}
 
 /* ---------------------------------------------------------------- */
 
