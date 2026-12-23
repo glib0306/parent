@@ -5,6 +5,9 @@ import { humanize } from '@/utils/format';
 type ChipColor = ChipProps['color'];
 
 const COLORS: Record<string, ChipColor> = {
+  improving: 'success',
+  declining: 'error',
+  stable: 'info',
   // attendance
   present: 'success',
   absent: 'error',

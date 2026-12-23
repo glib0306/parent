@@ -483,6 +483,22 @@ describe('multi-factor authentication (SEC-005)', () => {
   });
 });
 
+describe('dashboards of other users', () => {
+  it('lets the administrator open a parent or teacher dashboard read-only, and nobody else', async () => {
+    const p = await queryOne<{ id: number }>(`SELECT p.id FROM parents p JOIN users u ON u.id = p.user_id WHERE u.email = 'parent1@demo.school'`);
+    const res = await admin.get(`/parents/${p!.id}/dashboard`);
+    expect(res.status).toBe(200);
+    expect(res.body.data.parent.email).toBe('parent1@demo.school');
+    expect(res.body.data.children.length).toBeGreaterThan(0);
+    expect((await teacher.get(`/parents/${p!.id}/dashboard`)).status).toBe(403);
+    expect((await parent2.get(`/parents/${p!.id}/dashboard`)).status).toBe(403);
+
+    const t = await queryOne<{ id: number }>(`SELECT t.id FROM teachers t JOIN users u ON u.id = t.user_id WHERE u.email = 'teacher1@demo.school'`);
+    expect((await admin.get(`/teachers/${t!.id}/dashboard`)).status).toBe(200);
+    expect((await teacher2.get(`/teachers/${t!.id}/dashboard`)).status).toBe(403);
+  });
+});
+
 describe('teacher records', () => {
   it('updates department, qualification and employment status', async () => {
     const list = await admin.get('/teachers');

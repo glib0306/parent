@@ -19,6 +19,7 @@ import RuleOutlined from '@mui/icons-material/RuleOutlined';
 import ClassOutlined from '@mui/icons-material/ClassOutlined';
 import type { TeacherDashboard as TeacherDashboardData } from '@/interfaces';
 import { dashboardService } from '@/services/dashboard';
+import { teacherService } from '@/services/people';
 import { useApi } from '@/hooks/useApi';
 import { useAuth } from '@/contexts/AuthContext';
 import PageHeader from '@/components/PageHeader';
@@ -32,9 +33,19 @@ import { MiniProgress, ViewAllLink } from './shared';
 import { formatDate, formatDateTime, formatPercent, initials } from '@/utils/format';
 
 /** SRS 6.3 / FR-231..240 */
-export default function TeacherDashboard() {
+/**
+ * Without `teacherId` this is the signed-in teacher's own dashboard. With it, a
+ * read-only copy of another teacher's dashboard for school leaders; links that
+ * only make sense for the owner (registers, messages, quick actions) are hidden.
+ */
+export default function TeacherDashboard({ teacherId }: { teacherId?: number } = {}) {
   const { user } = useAuth();
-  const { data, loading, error, reload } = useApi<TeacherDashboardData>(() => dashboardService.teacher(), []);
+  const viewOnly = Boolean(teacherId);
+  const { data, loading, error, reload } = useApi<TeacherDashboardData>(
+    () => (teacherId ? teacherService.dashboard(teacherId) : dashboardService.teacher()),
+    [teacherId],
+  );
+  const own = (href: string) => (viewOnly ? undefined : href);
 
   const subjects = data
     ? Array.from(new Set(data.classes.map((c) => c.subjectName).filter((s): s is string => Boolean(s))))
@@ -43,9 +54,15 @@ export default function TeacherDashboard() {
   return (
     <>
       <PageHeader
-        title={`Good day, ${user ? user.firstName : ''}`}
-        subtitle="Your classes, attendance, homework and students at a glance."
+        title={viewOnly ? (data ? `${data.teacher.name}'s dashboard` : 'Teacher dashboard') : `Good day, ${user ? user.firstName : ''}`}
+        subtitle={
+          viewOnly
+            ? 'A read-only view of what this teacher sees on their dashboard.'
+            : 'Your classes, attendance, homework and students at a glance.'
+        }
+        breadcrumbs={viewOnly ? [{ label: 'People', href: '/admin/people' }, { label: data ? data.teacher.name : 'Teacher' }] : undefined}
         actions={
+          viewOnly ? undefined : (
           <>
             <NextLink href="/attendance" passHref>
               <Button component="a" variant="contained">
@@ -58,6 +75,7 @@ export default function TeacherDashboard() {
               </Button>
             </NextLink>
           </>
+          )
         }
       />
       {loading && !data && <LoadingState label="Loading your dashboard…" />}
@@ -91,7 +109,7 @@ export default function TeacherDashboard() {
           <Grid item xs={12} md={8}>
             <Grid container spacing={2.5}>
               <Grid item xs={12} sm={4}>
-                <StatCard label="Unread parent messages" value={data.unreadMessages} icon={<ForumOutlined />} href="/messages" />
+                <StatCard label="Unread parent messages" value={data.unreadMessages} icon={<ForumOutlined />} href={own('/messages')} />
               </Grid>
               <Grid item xs={12} sm={4}>
                 <StatCard
@@ -99,7 +117,7 @@ export default function TeacherDashboard() {
                   value={data.pendingMeetings}
                   icon={<HandshakeOutlined />}
                   color="secondary"
-                  href="/meetings"
+                  href={own('/meetings')}
                 />
               </Grid>
               <Grid item xs={12} sm={4}>
@@ -108,7 +126,7 @@ export default function TeacherDashboard() {
                   value={data.pendingExplanations}
                   icon={<RuleOutlined />}
                   color="warning"
-                  href="/attendance?tab=explanations"
+                  href={own('/attendance?tab=explanations')}
                 />
               </Grid>
               {/* Assigned classes */}
@@ -139,7 +157,7 @@ export default function TeacherDashboard() {
 
           {/* Daily attendance */}
           <Grid item xs={12} md={6}>
-            <SectionCard title="Today's attendance" action={<ViewAllLink href="/attendance" label="Record" />}>
+            <SectionCard title="Today's attendance" action={viewOnly ? undefined : <ViewAllLink href="/attendance" label="Record" />}>
               {data.attendanceToday.length ? (
                 <List disablePadding>
                   {data.attendanceToday.map((a) => (
@@ -150,6 +168,8 @@ export default function TeacherDashboard() {
                       secondaryAction={
                         a.recorded ? (
                           <Chip size="small" color="success" label="Recorded" />
+                        ) : viewOnly ? (
+                          <Chip size="small" color="warning" variant="outlined" label="Not recorded" />
                         ) : (
                           <NextLink href={`/attendance?classSectionId=${a.classSectionId}`} passHref>
                             <Button component="a" size="small" variant="outlined">
@@ -253,6 +273,7 @@ export default function TeacherDashboard() {
           </Grid>
 
           {/* Quick links: student management, communication, development records, notifications */}
+          {!viewOnly && (
           <Grid item xs={12}>
             <SectionCard title="Quick actions">
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} flexWrap="wrap" useFlexGap>
@@ -279,6 +300,7 @@ export default function TeacherDashboard() {
               </Stack>
             </SectionCard>
           </Grid>
+          )}
         </Grid>
       )}
     </>

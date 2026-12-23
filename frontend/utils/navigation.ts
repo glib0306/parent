@@ -44,6 +44,8 @@ export const ACCESS = {
   curriculum: (u: AuthUser) => hasAnyPermission(u, ['academic.manage']) || hasAnyRole(u, ['teacher']),
   curriculumManage: (u: AuthUser) => hasAnyPermission(u, ['academic.manage']),
   moderation: (u: AuthUser) => hasAnyPermission(u, ['messages.moderate']),
+  teacherDashboards: (u: AuthUser) => hasAnyPermission(u, ['teachers.manage', 'students.view_all']),
+  parentDashboards: (u: AuthUser) => hasAnyPermission(u, ['parents.manage']),
   myPortfolio: (u: AuthUser) => hasAnyRole(u, ['student']) && Boolean(u.profile && u.profile.studentId),
 };
 
@@ -114,6 +116,8 @@ export const ROUTE_ROLES: Record<string, RoleCode[]> = {
   '/admin/people': PEOPLE_MANAGER_ROLES,
   '/admin/school': PEOPLE_MANAGER_ROLES,
   '/admin/schools': ['super_admin'],
+  '/admin/teachers/[id]': ADMIN_ROLES.concat(['counselor']),
+  '/admin/parents/[id]': PEOPLE_MANAGER_ROLES,
   '/reports': STAFF_ROLES,
   '/curriculum': STAFF_ROLES,
 };
@@ -125,6 +129,8 @@ export const ROUTE_ACCESS: Record<string, (user: AuthUser) => boolean> = {
   '/admin/schools': ACCESS.schools,
   '/curriculum': ACCESS.curriculum,
   '/moderation': ACCESS.moderation,
+  '/admin/teachers/[id]': ACCESS.teacherDashboards,
+  '/admin/parents/[id]': ACCESS.parentDashboards,
 };
 
 export function navHref(item: NavItem, user: AuthUser): string {

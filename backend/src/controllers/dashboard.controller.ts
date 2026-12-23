@@ -188,7 +188,9 @@ export async function teacherDashboardById(req: Request, res: Response) {
 
 /** FR-217..FR-230. */
 async function buildParentDashboard(ctx: AuthContext, parentId: number, requestedStudentId?: number) {
-  const parent = await queryOne(`SELECT id, user_id, school_id FROM parents WHERE id = ?`, [parentId]);
+  const parent = await queryOne(
+    `SELECT p.id, p.user_id, p.school_id, u.first_name, u.last_name, u.email FROM parents p JOIN users u ON u.id = p.user_id WHERE p.id = ?`, [parentId],
+  );
   if (!parent || (!ctx.roles.includes('super_admin') && parent.school_id !== ctx.schoolId)) throw notFound('Parent');
   const children = await parentChildren(parentId);
   if (!children.length) throw badRequest('No children are linked to this account yet. Please contact the school.');
@@ -202,6 +204,7 @@ async function buildParentDashboard(ctx: AuthContext, parentId: number, requeste
     `SELECT id, category, title, body, link, read_at, created_at FROM notifications WHERE user_id = ? ORDER BY id DESC LIMIT 8`, [parent.user_id],
   );
   return {
+    parent: { id: parent.id, name: `${parent.first_name} ${parent.last_name}`, email: parent.email },
     children,
     selectedStudentId: studentId,
     student: { id: student!.id, name: `${student!.firstName} ${student!.lastName}`, studentNo: student!.studentNo, className: student!.className, sectionName: student!.sectionName },

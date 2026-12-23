@@ -323,6 +323,8 @@ export interface ParentListItem {
   lastName?: string;
   email?: string;
   phone?: string | null;
+  /** Number of linked children. */
+  children?: number;
 }
 
 export interface CreateParentRequest {
@@ -852,6 +854,33 @@ export interface PredictedValue {
  * (trends, risk, factors, confidence)". This assumes the camelCase form of the
  * internal Python response; every field is optional and read defensively.
  */
+/** POST /ai/predict-performance: next-result estimates only. */
+export interface PerformancePrediction {
+  advisory: boolean;
+  isEstimate: boolean;
+  modelVersion?: string;
+  overall?: { predictedNext?: PredictedValue | null } | null;
+  subjects?: { subjectId: number; subjectName: string; trend: string; predictedNext?: PredictedValue | null }[];
+  disclaimer?: string;
+}
+
+/** GET /ai/models: the AI service's model catalogue with evaluation metrics. */
+export interface AiModelInfo {
+  code: string;
+  name: string;
+  algorithm: string;
+  version: string;
+  trainedAt: string | null;
+  metrics: Record<string, any>;
+}
+
+export interface AiModelCatalogue {
+  modelVersion?: string;
+  generatedAt?: string;
+  models: AiModelInfo[];
+  disclaimer?: string;
+}
+
 export interface AiStudentAnalysis {
   advisory?: boolean;
   modelVersion?: string;
@@ -949,6 +978,8 @@ export interface ProgressSummary {
 }
 
 export interface ParentDashboard {
+  /** The parent whose dashboard this is. */
+  parent?: { id: number; name: string; email: string };
   children: ChildSummary[];
   selectedStudentId: number;
   student: DashboardStudentInfo;

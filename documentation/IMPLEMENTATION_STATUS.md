@@ -21,7 +21,7 @@ Legend: ✅ implemented and tested · 🟡 partial
 | 5.15 Reporting | ✅ | 10 report types as PDF, Excel or CSV, generated in a background queue (resumed after restart) and scoped by role |
 | 5.16 Events | ✅ | Meetings and the school calendar: an Events page lists events by date range and type; administrators and the principal add events and can notify the whole school |
 | 5.17–5.20 Dashboards | ✅ | Parent, teacher, student, administrator; the super administrator picks a school |
-| 6 UI | ✅ · 🟡 | Students, portfolio, events, teacher edit and the administrator's two-step sign-in reset (Users tab) all have screens. Still API only: editing a single saved attendance record by id, `POST /ai/predict-performance`, `GET /ai/models`, and the dashboards of another teacher or parent by id |
+| 6 UI | ✅ | Every endpoint now has a screen. Recent additions: attendance correction ("Correct" on the student's Attendance tab, `PUT /attendance/:id`), estimated next results on the Grades tab (`POST /ai/predict-performance`), the Models tab on AI insights (`GET /ai/models`), and read-only teacher and parent dashboards opened from People (`/admin/teachers/[id]`, `/admin/parents/[id]`). Principals, academic directors, examination officers and counselors may open a teacher dashboard by URL, but only the People page links to it |
 | 7 Database | ✅ | Migrations 001–002; backups; retention purge (`npm run db:purge`) |
 | 8 API | ✅ | SRS 8.2–8.10 plus the additions in API.md |
 | 10 Security | ✅ except SEC-013 (TLS is terminated at the reverse proxy) | See SECURITY.md |
@@ -30,7 +30,7 @@ Legend: ✅ implemented and tested · 🟡 partial
 
 ## Verification (2026-12-22)
 
-* `npm run backend:test`: 5 suites, 65 tests pass (integration tests run against `slppcs_test`).
+* `npm run backend:test`: 5 suites, 66 tests pass (integration tests run against `slppcs_test`).
 * Browser check of the screens added on 2026-12-23 (32 checks): import with a dry run that rejects a bad row, export, edit details, photo, documents, report card, data export, anonymisation, portfolio add by a student, publish and comment by a teacher, parent view, events add and list, teacher edit, MFA reset.
 * `npm run typecheck`, `npm run frontend:lint`, `npm run frontend:build`: clean.
 * Browser check against the running stack: every page for super administrator, administrator, principal, teacher, parent and student loads without errors; report generation and download, forced password change, and MFA enrol → sign in with code → turn off all work end to end.

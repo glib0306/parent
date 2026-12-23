@@ -54,6 +54,7 @@ import { aiService } from '@/services/ai';
 import { fieldState, muiField } from '@/utils/forms';
 import { formatDate, formatNumber, formatPercent, formatShortDate, fullName, humanize, isoDate } from '@/utils/format';
 import { STAFF_ROLES } from '@/utils/roles';
+import { EditAttendanceDialog, PredictionCard } from '@/components/students/StudentExtras';
 import { DocumentsTab, PortfolioTab, StudentActions, StudentPhoto, TermComparisonCard } from '@/components/students/StudentRecordTools';
 
 type TabKey = 'overview' | 'attendance' | 'grades' | 'homework' | 'development' | 'portfolio' | 'documents' | 'ai';
@@ -117,8 +118,8 @@ export default function StudentDetailPage() {
       </Paper>
       <Box role="tabpanel" id={`tabpanel-${tab}`} aria-labelledby={`tab-${tab}`}>
         {tab === 'overview' && <OverviewTab student={s} isStaff={isStaff} canManage={canManage} onChanged={student.reload} />}
-        {tab === 'attendance' && <AttendanceTab studentId={s.id} />}
-        {tab === 'grades' && <GradesTab studentId={s.id} />}
+        {tab === 'attendance' && <AttendanceTab studentId={s.id} canEdit={hasPermission('attendance.record')} />}
+        {tab === 'grades' && <GradesTab studentId={s.id} showEstimate={isStaff && hasPermission('ai.view')} />}
         {tab === 'homework' && <HomeworkTab studentId={s.id} />}
         {tab === 'development' && <DevelopmentTab studentId={s.id} isStaff={isStaff} />}
         {tab === 'portfolio' && <PortfolioTab studentId={s.id} />}
@@ -229,7 +230,8 @@ function Detail({ label, value }: { label: string; value: React.ReactNode }) {
 
 /* ---------------------------------------------------------------- */
 
-function AttendanceTab({ studentId }: { studentId: number }) {
+function AttendanceTab({ studentId, canEdit }: { studentId: number; canEdit: boolean }) {
+  const [editing, setEditing] = useState<StudentAttendance['records'][number] | null>(null);
   const [from, setFrom] = useState(isoDate(-60));
   const [to, setTo] = useState(isoDate());
   const data = useApi<StudentAttendance>(() => studentService.attendance(studentId, from, to), [studentId, from, to]);
@@ -239,6 +241,20 @@ function AttendanceTab({ studentId }: { studentId: number }) {
     { key: 'status', label: 'Status', sortable: true, render: (r) => <StatusChip status={r.status} /> },
     { key: 'subjectName', label: 'Subject / session', render: (r) => r.subjectName || 'Daily' },
     { key: 'remarks', label: 'Remarks', render: (r) => r.remarks || '—' },
+    ...(canEdit
+      ? [
+          {
+            key: 'actions',
+            label: '',
+            align: 'right' as const,
+            render: (r: StudentAttendance['records'][number]) => (
+              <Button size="small" onClick={() => setEditing(r)} aria-label={`Correct attendance for ${formatDate(r.date)}`}>
+                Correct
+              </Button>
+            ),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -266,11 +282,19 @@ function AttendanceTab({ studentId }: { studentId: number }) {
           emptyTitle="No attendance records in this range"
         />
       </Grid>
+      <EditAttendanceDialog
+        record={editing}
+        onClose={() => setEditing(null)}
+        onSaved={() => {
+          setEditing(null);
+          data.reload();
+        }}
+      />
     </Grid>
   );
 }
 
-function GradesTab({ studentId }: { studentId: number }) {
+function GradesTab({ studentId, showEstimate }: { studentId: number; showEstimate: boolean }) {
   const grades = useApi<StudentGrade[]>(() => studentService.grades(studentId), [studentId]);
   if (grades.loading && !grades.data) return <LoadingState />;
   return (
@@ -280,6 +304,7 @@ function GradesTab({ studentId }: { studentId: number }) {
         {grades.data && <ResultsTable results={grades.data} />}
       </SectionCard>
       <TermComparisonCard studentId={studentId} />
+      {showEstimate && <PredictionCard studentId={studentId} />}
     </Stack>
   );
 }

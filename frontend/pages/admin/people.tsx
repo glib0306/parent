@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import NextLink from 'next/link';
 import { Controller, useForm } from 'react-hook-form';
 import {
   Button,
@@ -98,6 +99,11 @@ function TeachersTab({ onCreated }: { onCreated: (label: string, a: CreatedAccou
       align: 'right',
       render: (t) => (
         <Stack direction="row" spacing={1} justifyContent="flex-end">
+          <NextLink href={`/admin/teachers/${t.id}`} passHref>
+            <Button size="small" component="a">
+              Dashboard
+            </Button>
+          </NextLink>
           <Button size="small" onClick={() => setEditing(t)}>
             Edit
           </Button>
@@ -470,9 +476,18 @@ function ParentsTab({ onCreated }: { onCreated: (label: string, a: CreatedAccoun
       label: '',
       align: 'right',
       render: (p) => (
-        <Button size="small" variant="outlined" startIcon={<LinkOutlined />} onClick={() => setLinking(p)}>
-          Link child
-        </Button>
+        <Stack direction="row" spacing={1} justifyContent="flex-end">
+          {p.children !== 0 && (
+            <NextLink href={`/admin/parents/${p.id}`} passHref>
+              <Button size="small" component="a">
+                Dashboard
+              </Button>
+            </NextLink>
+          )}
+          <Button size="small" variant="outlined" startIcon={<LinkOutlined />} onClick={() => setLinking(p)}>
+            Link child
+          </Button>
+        </Stack>
       ),
     },
   ];

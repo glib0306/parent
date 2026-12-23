@@ -43,6 +43,7 @@ import ErrorAlert from '@/components/ErrorAlert';
 import EmptyState from '@/components/EmptyState';
 import LoadingButton from '@/components/LoadingButton';
 import { AiAdvisoryNotice, AiEstimateChip } from '@/components/AiAdvisory';
+import ModelsView from '@/components/ai/ModelsView';
 import { useApi } from '@/hooks/useApi';
 import { useSections } from '@/hooks/useSections';
 import { useAuth } from '@/contexts/AuthContext';
@@ -55,7 +56,9 @@ import { formatDateTime, formatNumber, formatPercent, fullName, humanize } from 
 type ReviewAction = 'approve' | 'override' | 'reject';
 
 export default function AiPage() {
-  const [tab, setTab] = useState<'review' | 'class'>('review');
+  const [tab, setTab] = useState<'review' | 'class' | 'models'>('review');
+  const { hasPermission } = useAuth();
+  const canSeeModels = hasPermission('ai.view');
   return (
     <>
       <PageHeader
@@ -67,9 +70,12 @@ export default function AiPage() {
         <Tabs value={tab} onChange={(_e, v) => setTab(v)} aria-label="AI sections">
           <Tab value="review" label="Recommendation review" />
           <Tab value="class" label="Class analytics" />
+          {canSeeModels && <Tab value="models" label="Models" />}
         </Tabs>
       </Paper>
-      {tab === 'review' ? <ReviewQueue /> : <ClassAnalyticsView />}
+      {tab === 'review' && <ReviewQueue />}
+      {tab === 'class' && <ClassAnalyticsView />}
+      {tab === 'models' && canSeeModels && <ModelsView />}
     </>
   );
 }

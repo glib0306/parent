@@ -66,7 +66,7 @@ Password policy: min 10 chars, at least one letter and one digit.
 | GET | /dashboard/parent?studentId= | `ParentDashboard` (studentId optional → first child) |
 | GET | /dashboard/student | `StudentDashboard` |
 | GET | /teachers/:id/dashboard | same as /dashboard/teacher for that teacher |
-| GET | /parents/:id/dashboard?studentId= | same as /dashboard/parent |
+| GET | /parents/:id/dashboard?studentId= | same as /dashboard/parent, plus `parent { id, name, email }` |
 
 ```ts
 interface AdminDashboard {
