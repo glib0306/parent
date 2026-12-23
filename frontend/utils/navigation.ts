@@ -53,6 +53,8 @@ const MEETING_ROLES: RoleCode[] = ['teacher', 'counselor', 'parent', 'principal'
 const EXAM_PAGE_ROLES: RoleCode[] = [...ADMIN_ROLES, 'teacher'];
 /** Events belong to a school; the platform administrator has none. */
 const SCHOOL_ROLES: RoleCode[] = ALL_ROLES.filter((r) => r !== 'super_admin');
+/** School leaders and counselors who may open teacher dashboards but have no People page. */
+const TEACHER_VIEWER_ROLES: RoleCode[] = ['principal', 'academic_director', 'exam_officer', 'counselor'];
 
 export const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', label: 'Dashboard', icon: 'dashboard', roles: ALL_ROLES },
@@ -90,6 +92,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/curriculum', label: 'Curriculum', icon: 'curriculum', roles: STAFF_ROLES, visible: ACCESS.curriculum },
   { href: '/moderation', label: 'Moderation', icon: 'moderation', roles: ALL_ROLES, visible: ACCESS.moderation },
   { href: '/admin/people', label: 'People', icon: 'people', roles: PEOPLE_MANAGER_ROLES },
+  { href: '/admin/teachers', label: 'Teachers', icon: 'people', roles: TEACHER_VIEWER_ROLES, visible: ACCESS.teacherDashboards },
   { href: '/admin/school', label: 'School admin', icon: 'school', roles: PEOPLE_MANAGER_ROLES, visible: ACCESS.schoolAdmin },
   { href: '/admin/schools', label: 'Schools', icon: 'schools', roles: ['super_admin'], visible: ACCESS.schools },
   { href: '/notifications', label: 'Notifications', icon: 'notifications', roles: ALL_ROLES },
@@ -116,6 +119,7 @@ export const ROUTE_ROLES: Record<string, RoleCode[]> = {
   '/admin/people': PEOPLE_MANAGER_ROLES,
   '/admin/school': PEOPLE_MANAGER_ROLES,
   '/admin/schools': ['super_admin'],
+  '/admin/teachers': ADMIN_ROLES.concat(['counselor']),
   '/admin/teachers/[id]': ADMIN_ROLES.concat(['counselor']),
   '/admin/parents/[id]': PEOPLE_MANAGER_ROLES,
   '/reports': STAFF_ROLES,
@@ -129,6 +133,7 @@ export const ROUTE_ACCESS: Record<string, (user: AuthUser) => boolean> = {
   '/admin/schools': ACCESS.schools,
   '/curriculum': ACCESS.curriculum,
   '/moderation': ACCESS.moderation,
+  '/admin/teachers': ACCESS.teacherDashboards,
   '/admin/teachers/[id]': ACCESS.teacherDashboards,
   '/admin/parents/[id]': ACCESS.parentDashboards,
 };

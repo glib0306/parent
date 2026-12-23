@@ -31,6 +31,7 @@ import EmptyState from '@/components/EmptyState';
 import { SubjectBarChart } from '@/components/charts';
 import { MiniProgress, ViewAllLink } from './shared';
 import { formatDate, formatDateTime, formatPercent, initials } from '@/utils/format';
+import { hasAnyPermission } from '@/utils/roles';
 
 /** SRS 6.3 / FR-231..240 */
 /**
@@ -46,6 +47,10 @@ export default function TeacherDashboard({ teacherId }: { teacherId?: number } =
     [teacherId],
   );
   const own = (href: string) => (viewOnly ? undefined : href);
+  // Administrators reach this view from People; school leaders and counselors from the Teachers list.
+  const backTo = hasAnyPermission(user, ['teachers.manage'])
+    ? { label: 'People', href: '/admin/people' }
+    : { label: 'Teachers', href: '/admin/teachers' };
 
   const subjects = data
     ? Array.from(new Set(data.classes.map((c) => c.subjectName).filter((s): s is string => Boolean(s))))
@@ -60,7 +65,7 @@ export default function TeacherDashboard({ teacherId }: { teacherId?: number } =
             ? 'A read-only view of what this teacher sees on their dashboard.'
             : 'Your classes, attendance, homework and students at a glance.'
         }
-        breadcrumbs={viewOnly ? [{ label: 'People', href: '/admin/people' }, { label: data ? data.teacher.name : 'Teacher' }] : undefined}
+        breadcrumbs={viewOnly ? [backTo, { label: data ? data.teacher.name : 'Teacher' }] : undefined}
         actions={
           viewOnly ? undefined : (
           <>

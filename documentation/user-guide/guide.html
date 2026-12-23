@@ -318,9 +318,11 @@
 <h2 id="s6-1">The school dashboard</h2>
 <figure><img src="img/admin-dashboard.jpg"><figcaption><b>Figure 6.1</b> The school dashboard, used by administrators, leadership and counselors.</figcaption></figure>
 <p>Leadership roles, counselors and administrators share the school dashboard. It counts active students, teachers, parents and classes, shows today's attendance and the trend over the last 14 school days, the average for each subject across published results, the examination pipeline, recent announcements and recent sign-in activity. The buttons at the bottom open attendance reports, examination results and class analytics.</p>
+<figure><img src="img/teachers-list.jpg"><figcaption><b>Figure 6.2</b> The Teachers page, searched by employee number.</figcaption></figure>
+<p>The <span class="ui">Teachers</span> item in the menu, or the <span class="ui">Teachers</span> counter on the dashboard, lists the school's teachers with their employee number, department and status. Search by name or employee number and select <span class="ui">Dashboard</span> to see that teacher's dashboard as they see it: their classes, counters, today's registers and upcoming work. The view is read-only, and the breadcrumb at the top leads back to the list. School administrators reach the same view from <span class="ui">People</span> (section 7.3).</p>
 
 <h2 id="s6-2">The examination workflow</h2>
-<figure><img src="img/exams-list.jpg"><figcaption><b>Figure 6.2</b> The list of examinations with type, term, weight and status.</figcaption></figure>
+<figure><img src="img/exams-list.jpg"><figcaption><b>Figure 6.3</b> The list of examinations with type, term, weight and status.</figcaption></figure>
 <p>Every examination moves through six stages, shown as a progress bar at the top of the examination page. A single button at the top right moves it to the next stage, and its label changes with the stage. Results stay hidden from families until the last stage.</p>
 <table>
   <thead><tr><th style="width:20%">Stage</th><th>What happens</th><th style="width:30%">Who moves it on</th></tr></thead>
@@ -340,10 +342,10 @@
   <li>After the marks are submitted, the principal or examination officer checks them with <span class="ui">View results</span> and selects <span class="ui">Approve results</span>.</li>
   <li>Select <span class="ui">Publish results</span>. Families are notified and the results appear on dashboards, report cards and reports.</li>
 </ol>
-<figure><img src="img/exam-detail.jpg"><figcaption><b>Figure 6.3</b> A published examination.</figcaption></figure>
+<figure><img src="img/exam-detail.jpg"><figcaption><b>Figure 6.4</b> A published examination.</figcaption></figure>
 
 <h2 id="s6-3">Reviewing AI recommendations</h2>
-<figure><img src="img/principal-ai.jpg"><figcaption><b>Figure 6.4</b> Recommendation review for one student. Each card shows the suggestion, the model's reasoning, who may see it and the three review actions.</figcaption></figure>
+<figure><img src="img/principal-ai.jpg"><figcaption><b>Figure 6.5</b> Recommendation review for one student. Each card shows the suggestion, the model's reasoning, who may see it and the three review actions.</figcaption></figure>
 <p>Teachers, counselors and the principal review recommendations. Pick a student in the <span class="ui">Student</span> box; the learning risk appears on the left and the student's recommendations on the right. The filter above the cards (<span class="ui">Pending</span>, <span class="ui">Approved</span>, <span class="ui">Overridden</span>, <span class="ui">Rejected</span>, <span class="ui">All</span>) starts on the ones still waiting. Each card explains the reasoning under <span class="ui">Why (model rationale)</span> and shows whether it is visible to parents and to the student.</p>
 <ul>
   <li><span class="ui">Approve</span> accepts the suggestion. In the confirmation you choose whether the parent and the student may see it.</li>
@@ -353,7 +355,7 @@
 <p>Teachers and counselors also have <span class="ui">Generate recommendations</span>, which runs a fresh analysis and replaces any suggestions nobody has reviewed yet. <span class="ui">Full analysis</span> opens the student's AI insights tab. Every decision is stored with the reviewer's name and the time, and parents see the reviewer's name next to the suggestion.</p>
 
 <h2 id="s6-4">Moderating reported messages</h2>
-<figure><img src="img/moderation.jpg"><figcaption><b>Figure 6.5</b> The moderation queue.</figcaption></figure>
+<figure><img src="img/moderation.jpg"><figcaption><b>Figure 6.6</b> The moderation queue.</figcaption></figure>
 <p>The principal and the school administrator see <span class="ui">Moderation</span> in the menu. It lists messages that a teacher or parent reported, with the sender, the conversation and who reported it. Read the message in context, then clear it (it stays visible) or hide it (participants see that it was removed), with a <span class="ui">Moderator note (optional)</span> for the record. A hidden message can be restored later.</p>
 
 <h2 id="s6-5">Counselors</h2>
@@ -409,7 +411,7 @@
 <figure><img src="img/teacher-dashboard-view.jpg"><figcaption><b>Figure 7.11</b> A teacher's dashboard opened from People.</figcaption></figure>
 <p>When a teacher or parent reports a problem with their dashboard, it helps to look at the same screen. Select <span class="ui">Dashboard</span> on their row in <span class="ui">People</span>. The page shows their name in the title and their own figures: for a teacher the profile, assigned classes, counters, today's attendance and upcoming work; for a parent the children, attendance, results and homework, with the <span class="ui">Child</span> selector to switch between children. Parents with no linked child have no <span class="ui">Dashboard</span> link.</p>
 <figure><img src="img/parent-dashboard-view.jpg"><figcaption><b>Figure 7.12</b> A parent's dashboard opened from People, with the parent's details in the profile card.</figcaption></figure>
-<p>These views are read-only. Buttons that would act for the person, such as <span class="ui">Take now</span> or the message shortcuts, are hidden, so nothing you do here acts in their name. Opening a parent's dashboard is limited to school administrators. The principal, academic director, examination officer and counselors can also open a teacher's dashboard at /admin/teachers/ followed by the teacher's id, although only the People page links to it.</p>
+<p>These views are read-only. Buttons that would act for the person, such as <span class="ui">Take now</span> or the message shortcuts, are hidden, so nothing you do here acts in their name. Opening a parent's dashboard is limited to school administrators. The principal, academic director, examination officer and counselors open teacher dashboards from their own <span class="ui">Teachers</span> page (section 6.1).</p>
 <p>Other staff (principal, academic director, examination officer, counselor and extra administrators) are created under <span class="ui">School admin</span> on the <span class="ui">Users</span> tab with <span class="ui">Create staff account</span>. The same tab shows each account's roles, status, two-step sign-in and last sign-in, and lets you deactivate or reactivate accounts.</p>
 <p>When someone loses the phone with their authenticator app, find them on the <span class="ui">Users</span> tab and select <span class="ui">Reset</span> in the <span class="ui">Two-step sign-in</span> column. Confirm who you are talking to before you do this, because the reset lets the next sign-in through with the password alone. SLPPCS signs the person out on every device; they can then set up two-step sign-in again from their profile. You cannot reset your own account this way.</p>
 

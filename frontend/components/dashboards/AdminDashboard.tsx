@@ -23,6 +23,7 @@ import { SubjectBarChart, TrendLineChart } from '@/components/charts';
 import { MiniProgress, ViewAllLink } from './shared';
 import { formatDateTime, formatPercent, formatShortDate, fullName, timeAgo } from '@/utils/format';
 import { hasAnyPermission, primaryRoleLabel } from '@/utils/roles';
+import { ACCESS } from '@/utils/navigation';
 
 /** SRS 6.4 / FR-251..261 */
 export default function AdminDashboard() {
@@ -41,6 +42,14 @@ export default function AdminDashboard() {
   );
   const pickedSchool = schools.find((s) => s.id === schoolId);
   const schoolName = needsSchool ? (pickedSchool ? pickedSchool.name : null) : user && user.schoolName;
+  // The teacher list is per school, so a platform administrator viewing another school gets no link.
+  const teachersHref = needsSchool || !user
+    ? undefined
+    : hasAnyPermission(user, ['teachers.manage'])
+      ? '/admin/people'
+      : ACCESS.teacherDashboards(user)
+        ? '/admin/teachers'
+        : undefined;
 
   return (
     <>
@@ -91,7 +100,7 @@ export default function AdminDashboard() {
             <StatCard label="Students" value={data.totals.students} icon={<PeopleAltOutlined />} href="/students" />
           </Grid>
           <Grid item xs={6} md={3}>
-            <StatCard label="Teachers" value={data.totals.teachers} icon={<SchoolOutlined />} color="secondary" />
+            <StatCard label="Teachers" value={data.totals.teachers} icon={<SchoolOutlined />} color="secondary" href={teachersHref} />
           </Grid>
           <Grid item xs={6} md={3}>
             <StatCard label="Parents" value={data.totals.parents} icon={<FamilyRestroomOutlined />} color="info" />
